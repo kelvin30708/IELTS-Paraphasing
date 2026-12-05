@@ -32,3 +32,26 @@
 - 在「未學／已會／再看」裡改狀態時只移走那張卡，頁面不跳回頂端。
 - 358 個 mp3 都對得上卡片，長度正常，音檔合計約 6.4 MB。
 - 手機換行時，等號跟下一個字綁在一起。跳到另一張卡時，進度列不會蓋住詞鏈。
+
+## 第 4 輪（對上四份 CSV）
+
+四份表裡「必背或聽讀皆有」共 263 列。整表都收會遠超過約 80 組，而且大量是詞形誤配。這一輪改為：閱讀只用閱讀檔、聽力只用聽力檔；必背先清理再全收，另補 10 條語意站得住的「常見＋聽讀皆有」。現在是閱讀 44、聽力 37，共 81 張卡。
+
+整條從 CSV 刪掉、沒有做卡的必背誤配：
+
+- 閱讀：europe = europeans、art = artists、new = recent、collecting = collections、buildings = construction、languages = speech、environment = environmental、accept = agree with、consisting of = include = contains
+- 聽力：called = name、first = started、theater = theatres
+
+從上一版手冊拿掉的鏈（CSV 裡不是必背，或成員並非同義）：
+
+- 閱讀：decrease = fall、important = significant、provide = supply、main = primary、method = approach、reduce = lower、although = though、despite = in spite of、therefore = consequently、consist of = be made up of、few = not many、little = not much、sufficient = enough、suggest = propose、regard as = consider、restrict = limit、scarce、abundant、entirely、prior to、drawback、contribute to、prevent = stop、currently = at present
+- 聽力：decrease、provide、main、method、similar、reduce、book = reserve、opposite = facing、contact、children = kids、per week、free of charge、near = close to、help = assist、arrive = get to、depart = set off、collect = pick up、immediately = straight away、in advance、cancel = call off、go straight on
+
+上一版的 increase = rise 沒有整條刪掉：聽力改收 CSV 必背的 go up = rise = increase = grow，閱讀改收 build up = grow = increase。
+
+這一輪新增的鏈：
+
+- 閱讀：be able to = can、also = as well as、according to = based on、have to = must、find out = discover、deal with = handle、most = the majority of、in the past = previously、tend to = usually、think about = consider、set up = create、a lot of = a great deal of、come up with = propose、refer to = mention、try to = attempt to、be likely to = tend to、look like = resemble、be allowed to = may、work on = concentrate on、work out = figure out、actually = in fact、examine = look at、areas = regions、jobs = tasks、goals = aims、learning = study、rather than = instead of、at first = initially
+- 聽力：be able to = can、also = as well as、a number of = many、set up = establish、next to = beside、find out = discover、at the moment = currently、well known = famous、talk about = discuss、a lot of = plenty of、work on = focus on、deal with = cope with、most = the majority of、according to = based on、be about = relate to、in particular = especially、try to = aim to、bikes = bicycles、job = task、large = vast、carry = transport、cost = price、produce = production、create = produce、result = consequence、because of = due to、around = approximately、difficult = hard、at first = initially
+
+保留但依 CSV 改過成員的：such as、lead to、because of、in addition、in order to、take place、a number of、however、research、similar、require、affect、show、make sure、photographs。音檔只重做新句子和新詞，沒改的句子沿用原本的 mp3。

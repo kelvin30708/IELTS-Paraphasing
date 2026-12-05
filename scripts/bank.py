@@ -1,10 +1,8 @@
-"""Curated IELTS paraphrase chains for the v1 handout.
+"""IELTS paraphrase cards drawn from the attached Cambridge chain CSVs.
 
-Scope: 必背-level swaps, plus chains that occur in both Reading and Listening.
-Each chain is listed once per section (a shared chain has two cards).
-Members are kept only when they can actually replace each other.
-False friends such as claims/called, interest/increase, Europe/Europeans,
-borrow/lend, few/little, and affect/effect are not paired as synonyms.
+A card is included only when its source row is 必背, or when it is 聽讀皆有
+and the wording is a real paraphrase. Wrong pairs and OCR noise are dropped.
+Reading cards come from the Reading files; Listening cards from the Listening files.
 """
 
 from __future__ import annotations
@@ -40,844 +38,909 @@ def card(
     }
 
 
-def pair(stem: str, pos: str, zh: str, members: list[str], reading: list, listening: list, rswap: str, lswap: str, rcheer: str = "", lcheer: str = "") -> list[dict]:
-    return [
-        card(f"r-{stem}", "reading", True, f"l-{stem}", pos, zh, members, reading, rswap, rcheer),
-        card(f"l-{stem}", "listening", True, f"r-{stem}", pos, zh, members, listening, lswap, lcheer),
-    ]
-
-
 CHAINS: list[dict] = []
 
-CHAINS += pair(
-    "increase",
-    "動詞",
-    "增加、上升",
-    ["increase", "rise", "grow"],
-    [
-        ex("題目", "The graph shows that car use increased after 1990."),
-        ex("文章", "The proportion of journeys made by car rose after 1990."),
-        ex("文章", "Car travel grew steadily over the following decade."),
-    ],
-    [
-        ex("卷面", "The number of members increased last year."),
-        ex("錄音", "Membership rose by about forty people last year."),
-    ],
-    "動詞對動詞。rise 的過去式是 rose，不是 rised。",
-    "聽力數字後面常接 rose，不要只等 increased。",
-    "圖表題的基本功，你對得起來。",
-    "會員、價錢、人數，聽到 rose 就是變多。",
-)
+# --- Reading: 必背 phrases ---
 
-CHAINS += pair(
-    "decrease",
-    "動詞",
-    "減少、下降",
-    ["decrease", "fall", "drop", "decline"],
+CHAINS.append(card(
+    "r-example", "reading", True, "", "片語", "例如",
+    ["such as", "for example", "including", "for instance"],
     [
-        ex("題目", "Why did local fish numbers decrease?"),
-        ex("文章", "Fish stocks fell as the water became warmer."),
-        ex("文章", "Catches declined sharply within ten years."),
+        ex("題目", "The course covers skills such as note-taking."),
+        ex("文章", "Several study skills are taught, for example note-taking."),
+        ex("文章", "The course teaches several skills, including note-taking."),
     ],
-    [
-        ex("卷面", "Ticket sales decreased in winter."),
-        ex("錄音", "Fewer tickets were sold in winter. Sales dropped."),
-    ],
-    "動詞對動詞。fall 的過去式是 fell。decline 也可當名詞。",
-    "錄音用 fell 或 dropped，卷面常寫 decreased。",
-    "下降這組和上升是一對，一起記更快。",
-)
+    "都在舉例。including 是「這些也算在內」，不是定義本身。",
+    "看到例子，先別把它當成全部。",
+))
 
-CHAINS += pair(
-    "lead",
-    "動詞",
-    "導致",
+CHAINS.append(card(
+    "r-number", "reading", True, "", "片語", "許多、各種",
+    ["a number of", "many", "numerous", "a variety of"],
+    [
+        ex("題目", "A number of species are at risk."),
+        ex("文章", "Numerous species are under threat."),
+        ex("文章", "The park protects a variety of rare plants."),
+    ],
+    "a number of 和 numerous 是「很多」；a variety of 偏「很多種」。diverse 不是這組。",
+))
+
+CHAINS.append(card(
+    "r-able", "reading", True, "", "動詞", "能夠",
+    ["be able to", "can", "be capable of", "have the ability to"],
+    [
+        ex("題目", "Young children are able to learn a new sound quickly."),
+        ex("文章", "Young children can learn a new sound quickly."),
+        ex("文章", "They are capable of learning a new sound in a few weeks."),
+    ],
+    "這組是「有能力」。managed to 和 succeeded in 是「做成了」，不要放進來。",
+))
+
+CHAINS.append(card(
+    "r-lead", "reading", True, "", "動詞", "導致",
     ["lead to", "result in", "cause", "bring about"],
     [
         ex("題目", "What can lead to soil erosion?"),
         ex("文章", "Cutting down trees results in serious soil erosion."),
         ex("文章", "Heavy rain can bring about the loss of topsoil."),
     ],
-    [
-        ex("卷面", "Poor sleep can lead to poor concentration."),
-        ex("錄音", "If you don't sleep well, it causes trouble with concentration."),
-    ],
-    "都是「A 造成 B」。result from 方向相反，不要放進這組。",
-    "卷上 lead to，錄音常改說 cause。方向仍是原因在前。",
-)
+    "都是「A 造成 B」。result from 方向相反。produced 太寬，不放進這組。",
+))
 
-CHAINS += pair(
-    "because",
-    "片語",
-    "因為（後接名詞）",
-    ["because of", "due to", "owing to"],
+CHAINS.append(card(
+    "r-also", "reading", True, "", "片語", "還有、也",
+    ["also", "as well", "as well as", "in addition to"],
+    [
+        ex("題目", "The fee covers lunch. It also covers the coach."),
+        ex("文章", "The fee covers lunch as well as the coach."),
+        ex("文章", "In addition to lunch, the fee covers the coach."),
+    ],
+    "as well as 和 in addition to 後面接名詞，是「加上」，不是比較級。",
+))
+
+CHAINS.append(card(
+    "r-according", "reading", False, "", "片語", "根據",
+    ["according to", "based on", "on the basis of"],
+    [
+        ex("題目", "According to the report, the river is cleaner."),
+        ex("文章", "The claim is based on a ten-year survey of the river."),
+    ],
+    "都接資料或某人的說法。in line with 是「符合」，不是「根據」。",
+))
+
+CHAINS.append(card(
+    "r-must", "reading", True, "", "動詞", "必須",
+    ["have to", "must", "be required to", "need to"],
+    [
+        ex("題目", "Visitors have to show a ticket."),
+        ex("文章", "Visitors are required to show a ticket at the gate."),
+        ex("文章", "Visitors must show a ticket before they enter."),
+    ],
+    "肯定句裡都是「得做」。needn't 和 don't have to 才是「不必」。",
+))
+
+CHAINS.append(card(
+    "r-addition", "reading", True, "", "副詞", "此外",
+    ["in addition", "also", "besides"],
+    [
+        ex("題目", "The city is cheap. In addition, the streets are safe."),
+        ex("文章", "The city is cheap. The streets are also safe."),
+        ex("文章", "The city is cheap. Besides, the streets are safe."),
+    ],
+    "這三個用來再補一點。in addition to 才接名詞，文法不同。",
+))
+
+CHAINS.append(card(
+    "r-find", "reading", True, "", "動詞", "發現、查明",
+    ["find out", "discover", "work out", "identify"],
+    [
+        ex("題目", "The team set out to find out why the bees were dying."),
+        ex("文章", "The team discovered why the bees were dying."),
+        ex("文章", "They identified the chemical that was killing the bees."),
+    ],
+    "這裡的 learn 若出現，是「得知」，不是「學習」。identify 是「鎖定是哪一個」。",
+))
+
+CHAINS.append(card(
+    "r-because", "reading", True, "", "片語", "因為（後接名詞）",
+    ["because of", "due to", "as a result of"],
     [
         ex("題目", "The flight was delayed because of fog."),
         ex("文章", "The delay was due to thick fog over the airport."),
+        ex("文章", "The flight was late as a result of the fog."),
     ],
-    [
-        ex("卷面", "The museum is closed because of repairs."),
-        ex("錄音", "We're shut today owing to repair work."),
-    ],
-    "三個都接名詞。because 才接子句。thanks to 多半是好事。",
-    "公告常用 owing to 或 due to，意思就是 because of。",
-)
+    "三個都接名詞。because 才接子句。thanks to 多半是好事，不放進這組。",
+))
 
-CHAINS += pair(
-    "example",
-    "片語",
-    "例如、包含",
-    ["such as", "for example", "including", "include"],
+CHAINS.append(card(
+    "r-deal", "reading", True, "", "動詞", "處理",
+    ["deal with", "cope with", "handle", "address"],
     [
-        ex("題目", "The course covers skills such as note-taking."),
-        ex("文章", "The skills covered include note-taking and summarising."),
-        ex("文章", "Several study skills are taught, for example note-taking."),
+        ex("題目", "The new manager can deal with difficult customers."),
+        ex("文章", "She knows how to handle difficult customers."),
+        ex("文章", "The report addresses the problem of late payments."),
     ],
-    [
-        ex("卷面", "Facilities include a café and a shop."),
-        ex("錄音", "There are a few facilities, such as a café and a small shop."),
-        ex("錄音", "The centre has several facilities, including a café and a shop."),
-    ],
-    "such as、including 接例子；include 是動詞，主詞是整體。",
-    "卷面寫 include，錄音改成 such as，舉的是同一批東西。",
-)
+    "都是「處理問題」。單獨的 manage 太寬，不一定是這組。",
+))
 
-CHAINS += pair(
-    "important",
-    "形容詞",
-    "重要的",
-    ["important", "significant", "crucial"],
+CHAINS.append(card(
+    "r-most", "reading", True, "", "限定詞", "大多數",
+    ["most", "the majority of"],
     [
-        ex("題目", "Why is sleep important for memory?"),
-        ex("文章", "Sleep plays a significant role in forming memories."),
-        ex("文章", "Sleep is crucial to the formation of new memories."),
+        ex("題目", "Most residents supported the plan."),
+        ex("文章", "The majority of local people supported the plan."),
     ],
-    [
-        ex("卷面", "It is important to bring your passport."),
-        ex("錄音", "Please bring your passport. It's crucial that you have it."),
-    ],
-    "字對字。crucial 比 important 更強，仍是「很重要」。",
-    "卷面 important，口語可能加重說 crucial，還是同一件事。",
-)
+    "後面通常接複數名詞，動詞也用複數。",
+))
 
-CHAINS += pair(
-    "show",
-    "動詞",
-    "顯示、表明",
-    ["show", "indicate", "demonstrate"],
+CHAINS.append(card(
+    "r-past", "reading", True, "", "片語", "過去",
+    ["in the past", "previously", "at one time", "used to"],
     [
-        ex("題目", "Studies show that walking improves mood."),
-        ex("文章", "The research indicates that a daily walk lifts mood."),
-        ex("文章", "The results demonstrate a link between walking and mood."),
+        ex("題目", "In the past, the town relied on fishing."),
+        ex("文章", "The town previously relied on fishing."),
+        ex("文章", "The town used to rely on fishing."),
     ],
-    [
-        ex("卷面", "The figures show a rise in visitors."),
-        ex("錄音", "These numbers indicate that more people are visiting."),
-    ],
-    "動詞對動詞。suggest 較弱，是「暗示」，不放進這組。",
-    "數字題裡 indicate 就是 show，不用想成「指示牌」。",
-)
+    "used to 後面要接原形動詞。historically 是「從歷史上看」，不放進這組。",
+))
 
-CHAINS += pair(
-    "about",
-    "副詞",
-    "大約",
-    ["approximately", "about", "around", "roughly"],
+CHAINS.append(card(
+    "r-purpose", "reading", True, "", "片語", "為了",
+    ["in order to", "so as to", "aiming to"],
     [
-        ex("題目", "The town has approximately 20,000 residents."),
-        ex("文章", "Around 20,000 people live in the town."),
-        ex("文章", "The population is roughly 20,000."),
+        ex("題目", "Trees were planted in order to cut noise."),
+        ex("文章", "Trees were planted so as to reduce noise from the road."),
+        ex("文章", "The council planted trees, aiming to cut the noise."),
     ],
-    [
-        ex("卷面", "The talk lasts approximately one hour."),
-        ex("錄音", "The talk takes about an hour."),
-    ],
-    "都在修飾數量，不是「關於」。about a problem 才是「關於」。",
-    "卷面寫 approximately，耳朵準備 about 或 around。",
-)
+    "in order to 和 so as to 接原形動詞。目的若是名詞，用 for。",
+))
 
-CHAINS += pair(
-    "require",
-    "動詞",
-    "需要",
-    ["require", "need"],
+CHAINS.append(card(
+    "r-tend", "reading", True, "", "片語", "通常會",
+    ["tend to", "usually"],
     [
-        ex("題目", "The process requires very little water."),
-        ex("文章", "This method needs only a small amount of water."),
+        ex("題目", "Older adults tend to sleep more lightly."),
+        ex("文章", "Older adults usually sleep more lightly."),
     ],
-    [
-        ex("卷面", "Visitors require a ticket."),
-        ex("錄音", "You'll need a ticket to get in."),
-    ],
-    "動詞對動詞。demand 是「強行要求」，程度更重。",
-    "卷面 require，錄音幾乎都說 need。",
-)
+    "tend to 接原形動詞。usually 是副詞，位置多半在動詞前。",
+))
 
-CHAINS += pair(
-    "provide",
-    "動詞",
-    "提供",
-    ["provide", "supply", "offer"],
+CHAINS.append(card(
+    "r-think", "reading", True, "", "動詞", "考慮",
+    ["think about", "consider", "weigh up"],
     [
-        ex("題目", "The charity provides meals for children."),
-        ex("文章", "The organisation supplies meals to local children."),
-        ex("文章", "The group offers a free lunch to every child nearby."),
+        ex("題目", "The council will think about the new road."),
+        ex("文章", "The council will consider the new road next month."),
+        ex("文章", "Councillors will weigh up the costs and the benefits."),
     ],
-    [
-        ex("卷面", "The hotel provides breakfast."),
-        ex("錄音", "Breakfast is offered at no extra cost."),
-    ],
-    "動詞對動詞。offer 多一點「願意給」，服務和餐食上常可換。",
-    "錄音說 offered，卷面可能印 provides。",
-)
+    "這裡是「把一件事想清楚」。think about 不是「想起某個人」那種想念。",
+))
 
-CHAINS += pair(
-    "main",
-    "形容詞",
-    "主要的",
-    ["main", "primary", "principal"],
+CHAINS.append(card(
+    "r-setup", "reading", True, "", "動詞", "建立",
+    ["set up", "create"],
     [
-        ex("題目", "What is the main cause of the decline?"),
-        ex("文章", "The primary reason for the fall is overfishing."),
-        ex("文章", "Overfishing is the principal cause."),
+        ex("題目", "The charity was set up in 1998."),
+        ex("文章", "The charity was created in 1998."),
     ],
-    [
-        ex("卷面", "Which entrance is the main one?"),
-        ex("錄音", "The primary entrance is for visitors. Staff use the side door."),
-    ],
-    "principal 是「主要的」。principle 是「原則」，差一個字母。",
-    "入口、原因、目的，main 和 primary 常互換。",
-)
+    "set up 是「成立」。start 太寬，開車、開始說話也用 start，所以不放進來。",
+))
 
-CHAINS += pair(
-    "method",
-    "名詞",
-    "方法",
-    ["method", "approach", "way"],
-    [
-        ex("題目", "Describe one method of storing rainwater."),
-        ex("文章", "One approach is to keep rainwater in underground tanks."),
-    ],
-    [
-        ex("卷面", "What is the best way to register?"),
-        ex("錄音", "The easiest method is to register online."),
-    ],
-    "名詞對名詞。way 最口語，approach 較寬，method 較具體。",
-    "卷面 way，錄音 method，問的是同一件事。",
-)
-
-CHAINS += pair(
-    "affect",
-    "動詞",
-    "影響",
-    ["affect", "influence", "have an effect on"],
-    [
-        ex("題目", "How does noise affect sleep?"),
-        ex("文章", "Night-time noise has a strong effect on sleep quality."),
-        ex("文章", "Traffic noise can influence how well people sleep."),
-    ],
-    [
-        ex("卷面", "How will the building work affect residents?"),
-        ex("錄音", "The construction will have an effect on people living nearby."),
-    ],
-    "affect 是動詞。effect 是名詞，所以要說 have an effect on。",
-    "卷面一個動詞，錄音拆成 have an effect on。",
-    "這個詞性陷阱，看一次就會留住。",
-)
-
-CHAINS += pair(
-    "occur",
-    "動詞",
-    "發生、舉行",
-    ["occur", "happen", "take place"],
+CHAINS.append(card(
+    "r-occur", "reading", True, "", "動詞", "發生、舉行",
+    ["take place", "happen", "occur", "be held"],
     [
         ex("題目", "Where do most earthquakes occur?"),
         ex("文章", "Most earthquakes take place along the edges of plates."),
+        ex("文章", "The meeting will be held in the town hall."),
     ],
-    [
-        ex("卷面", "The festival will take place in June."),
-        ex("錄音", "The festival happens every June in the old town."),
-    ],
-    "三者都可指事件發生。take place 也常用在已安排的活動。",
-    "卷面 take place，錄音常說 happens。",
-)
+    "happen 和 occur 偏「發生」。be held 多半是安排好的活動。go on 是「繼續」，不是這組。",
+))
 
-CHAINS += pair(
-    "research",
-    "名詞",
-    "研究",
+CHAINS.append(card(
+    "r-lot", "reading", True, "", "片語", "很多（不可數）",
+    ["a lot of", "much", "a great deal of"],
+    [
+        ex("題目", "The project needs a lot of money."),
+        ex("文章", "The project needs a great deal of money."),
+        ex("文章", "There is not much money left for the project."),
+    ],
+    "接不可數名詞。much 多出現在否定句和疑問句。可數要用 many。",
+))
+
+CHAINS.append(card(
+    "r-comeup", "reading", True, "", "動詞", "想出、提出",
+    ["come up with", "think of", "propose"],
+    [
+        ex("題目", "The students came up with a cheaper design."),
+        ex("文章", "The students thought of a cheaper design."),
+        ex("文章", "They proposed a cheaper design to the tutor."),
+    ],
+    "都是「想出一個辦法」。invented 和 produced 不一定是想出來的，不放進這組。",
+))
+
+CHAINS.append(card(
+    "r-refer", "reading", False, "", "動詞", "提到",
+    ["refer to", "mention", "touch on"],
+    [
+        ex("題目", "The writer refers to an earlier study."),
+        ex("文章", "The writer mentions an earlier study in paragraph two."),
+        ex("文章", "She only touches on the cost, without giving figures."),
+    ],
+    "都是「講到」。cited 是「引用出處」，point to 常是「指向」，都不放進這組。",
+))
+
+CHAINS.append(card(
+    "r-point", "reading", True, "", "動詞", "指出、表明",
+    ["point out", "show", "indicate"],
+    [
+        ex("題目", "The writer points out that rents have risen."),
+        ex("文章", "The figures show that rents have risen."),
+        ex("文章", "The survey indicates a rise in rents."),
+    ],
+    "動詞對動詞。suggest 較弱，是「暗示」，不放進這組。",
+))
+
+CHAINS.append(card(
+    "r-try", "reading", True, "", "動詞", "試圖",
+    ["try to", "attempt to", "seek to"],
+    [
+        ex("題目", "The company will try to cut its waste."),
+        ex("文章", "The company will attempt to cut its waste by a third."),
+        ex("文章", "The firm seeks to cut waste, not just move it."),
+    ],
+    "三個都接 to + 原形。seek to 比較書面，意思仍是「想要做到」。",
+))
+
+CHAINS.append(card(
+    "r-likely", "reading", True, "", "動詞", "很可能",
+    ["be likely to", "tend to"],
+    [
+        ex("題目", "Small shops are likely to close in winter."),
+        ex("文章", "Small shops tend to close in winter."),
+    ],
+    "be likely to 是「很可能」。be bound to 是「幾乎一定」，程度更重，不放進這組。",
+))
+
+CHAINS.append(card(
+    "r-however", "reading", True, "", "副詞", "然而",
+    ["however", "on the other hand", "by contrast"],
+    [
+        ex("題目", "The plan was risky. However, the council approved it."),
+        ex("文章", "The first plan was cheap. The second, on the other hand, was safer."),
+        ex("文章", "Coastal towns grew. Inland towns, by contrast, lost people."),
+    ],
+    "都在轉折。on the other hand 和 by contrast 通常要有兩邊可比較。",
+))
+
+CHAINS.append(card(
+    "r-look", "reading", False, "", "動詞", "看起來像",
+    ["look like", "resemble", "seem"],
+    [
+        ex("題目", "The new material looks like natural rubber."),
+        ex("文章", "The new material resembles natural rubber."),
+        ex("文章", "At first the material seemed as soft as rubber."),
+    ],
+    "resemble 直接加名詞，不說 resemble to。appeared 還有「出現」的意思，不放進這組。",
+))
+
+CHAINS.append(card(
+    "r-allow", "reading", True, "", "動詞", "被允許",
+    ["be allowed to", "may", "be entitled to"],
+    [
+        ex("題目", "Students are allowed to use a dictionary."),
+        ex("文章", "Students may use a dictionary in the exam."),
+        ex("文章", "Each candidate is entitled to one sheet of paper."),
+    ],
+    "may 在這裡是「可以」，不是「也許」。be entitled to 偏「有權利」。",
+))
+
+CHAINS.append(card(
+    "r-work", "reading", False, "", "動詞", "致力於",
+    ["work on", "concentrate on"],
+    [
+        ex("題目", "The team will work on a new vaccine."),
+        ex("文章", "The team will concentrate on a new vaccine this year."),
+    ],
+    "都是「把力氣放在一件事上」。develop 是「開發」，不放進這組。",
+))
+
+CHAINS.append(card(
+    "r-figure", "reading", True, "", "動詞", "弄清楚",
+    ["work out", "figure out", "make sense of"],
+    [
+        ex("題目", "Readers must work out the real aim of the text."),
+        ex("文章", "Readers have to figure out what the writer is really saying."),
+        ex("文章", "It is hard to make sense of the last paragraph."),
+    ],
+    "三個都是「想通」。understand 太寬，單純「懂」不一定要費力推敲。",
+))
+
+CHAINS.append(card(
+    "r-fact", "reading", False, "", "副詞", "事實上",
+    ["actually", "in fact"],
+    [
+        ex("題目", "The island is actually larger than the map suggests."),
+        ex("文章", "In fact, the island is larger than the map suggests."),
+    ],
+    "都用來修正一個看起來像真的說法。不是「現在、目前」。",
+))
+
+CHAINS.append(card(
+    "r-examine", "reading", False, "", "動詞", "檢視",
+    ["examine", "look at"],
+    [
+        ex("題目", "The study examines sleep in teenagers."),
+        ex("文章", "The study looks at how teenagers sleep."),
+    ],
+    "這裡的 look at 是「檢視」，不是路上「看一眼」。",
+))
+
+CHAINS.append(card(
+    "r-build", "reading", True, "", "動詞", "累積、增加",
+    ["build up", "grow", "increase"],
+    [
+        ex("題目", "Pressure can build up inside the pipe."),
+        ex("文章", "Pressure inside the pipe can increase over time."),
+        ex("文章", "The pressure grows if the valve stays shut."),
+    ],
+    "都是「慢慢變多」。develop 是「發展」，不放進這組。",
+))
+
+# --- Reading: 必背 words ---
+
+CHAINS.append(card(
+    "r-research", "reading", False, "", "名詞", "研究",
     ["research", "studies", "investigations"],
     [
         ex("題目", "Recent research links air quality with health."),
         ex("文章", "Several studies have linked dirty air with illness."),
         ex("文章", "Later investigations found the same link between dirty air and illness."),
     ],
-    [
-        ex("卷面", "The research was carried out in 2019."),
-        ex("錄音", "We carried out the studies in 2019."),
-    ],
-    "research 不可數，不加 s。studies 是可數複數。",
-    "同一份調查，卷面 research，錄音 studies。",
+    "research 不可數，不加 s。academics 是「學者」，不是研究本身。",
     "不加 s 這件事，你記得住。",
-)
+))
 
-CHAINS += pair(
-    "similar",
-    "形容詞",
-    "與…相似",
-    ["similar to", "like", "comparable to"],
+CHAINS.append(card(
+    "r-produce", "reading", True, "", "動詞", "製造",
+    ["produce", "make", "manufacture", "production"],
+    [
+        ex("題目", "The factory produces bicycles."),
+        ex("文章", "The factory makes about five hundred bicycles a week."),
+        ex("文章", "Bicycle production at the plant has doubled."),
+    ],
+    "produce 和 make 是動詞。production 是名詞。farmed 只指農產，不放進這組。",
+))
+
+CHAINS.append(card(
+    "r-areas", "reading", True, "", "名詞", "地區",
+    ["areas", "regions"],
+    [
+        ex("題目", "Rain is heavy in the northern areas."),
+        ex("文章", "Rainfall is heavy in the northern regions of the country."),
+    ],
+    "都是「地區」。area 有時只是「面積」，要看後面是不是地名。",
+))
+
+CHAINS.append(card(
+    "r-jobs", "reading", True, "", "名詞", "工作、任務",
+    ["jobs", "tasks"],
+    [
+        ex("題目", "Volunteers share the jobs on the farm."),
+        ex("文章", "The daily tasks are shared by the volunteers."),
+    ],
+    "這裡是「一件件要做的事」。working 是動作，不是這兩個名詞。",
+))
+
+CHAINS.append(card(
+    "r-goals", "reading", False, "", "名詞", "目標",
+    ["goals", "aims", "objectives", "targets"],
+    [
+        ex("題目", "One goal of the course is fluency."),
+        ex("文章", "One aim of the course is to help students speak more fluently."),
+        ex("文章", "The main objective is a higher score, not a longer word list."),
+    ],
+    "四個都能當「目標」。target 有時是數字目標，有時只是靶子，看上下文。",
+))
+
+CHAINS.append(card(
+    "r-learning", "reading", True, "", "名詞", "學習",
+    ["learning", "study"],
+    [
+        ex("題目", "Language learning takes daily practice."),
+        ex("文章", "The study of a language takes practice every day."),
+    ],
+    "這裡 study 是「研讀」這件事，不是「一間書房」，也不是複數 studies（多項研究）。",
+))
+
+CHAINS.append(card(
+    "r-similar", "reading", False, "", "形容詞", "相似",
+    ["similar", "like"],
     [
         ex("題目", "The new material is similar to natural rubber."),
         ex("文章", "The new material is like rubber, but it is stronger."),
     ],
-    [
-        ex("卷面", "The second flat is similar to the first."),
-        ex("錄音", "The second flat is very like the first, only a little smaller."),
-        ex("錄音", "It's comparable to the first flat."),
-    ],
-    "都要接對象：similar to、like、comparable to。alike 不能這樣接。",
-    "英式口語會說 very like，意思就是 similar to。",
-)
+    "similar 要加 to。名詞 similarity 不能直接放進形容詞的位置。",
+))
 
-CHAINS += pair(
-    "reduce",
-    "動詞",
-    "降低、減少",
-    ["reduce", "lower", "cut"],
-    [
-        ex("題目", "The scheme aims to reduce plastic waste."),
-        ex("文章", "The scheme is designed to cut the amount of plastic thrown away."),
-    ],
-    [
-        ex("卷面", "The club will reduce its fees."),
-        ex("錄音", "We're going to lower the fees next term."),
-    ],
-    "都是讓數量變少，後面通常有受詞。",
-    "費用、音量、數量，lower 就是 reduce。",
-)
-
-CHAINS += pair(
-    "currently",
-    "副詞",
-    "目前",
-    ["currently", "at present", "at the moment"],
-    [
-        ex("題目", "The library is currently closed."),
-        ex("文章", "The library is closed at present while the roof is being repaired."),
-    ],
-    [
-        ex("卷面", "All the rooms are currently full."),
-        ex("錄音", "I'm afraid we're fully booked at the moment."),
-    ],
-    "都是「現在」。nowadays 是「如今這年代」，時間比較長。",
-    "櫃檯最常說 at the moment。卷面印 currently。",
-    "這句你聽力已經聽得懂。",
-)
-
-# --- Reading only ---
+# --- Reading: 常見 + 聽讀皆有，語意站得住 ---
 
 CHAINS.append(card(
-    "r-although", "reading", False, "", "連接詞", "雖然（接子句）",
-    ["although", "though", "even though"],
+    "r-approx", "reading", True, "", "副詞", "大約",
+    ["approximately", "around", "more or less"],
     [
-        ex("題目", "Although the bridge was expensive, it saved time."),
-        ex("文章", "The bridge cost a great deal, though it saved an hour a day."),
-        ex("文章", "Even though the bridge was costly, journeys became shorter."),
+        ex("題目", "The town has approximately 20,000 residents."),
+        ex("文章", "Around 20,000 people live in the town."),
+        ex("文章", "The population is 20,000, more or less."),
     ],
-    "三個都接完整子句。接名詞要用 despite，不能用 although。",
-    "這組文法一穩，是非題少掉一個陷阱。",
+    "都在修飾數量。about a problem 才是「關於」。close to 在地圖題是「靠近」。",
 ))
 
 CHAINS.append(card(
-    "r-despite", "reading", False, "", "介系詞", "儘管（接名詞）",
-    ["despite", "in spite of"],
+    "r-require", "reading", True, "", "動詞", "需要",
+    ["require", "need"],
     [
-        ex("題目", "Despite the rain, the match continued."),
-        ex("文章", "The match went on in spite of the heavy rain."),
+        ex("題目", "The process requires very little water."),
+        ex("文章", "This method needs only a small amount of water."),
     ],
-    "後面直接接名詞或動名詞。沒有 despite of 這個說法。",
+    "動詞對動詞。necessity 是名詞。need for 後面的結構不同，不放進這組。",
 ))
 
 CHAINS.append(card(
-    "r-however", "reading", False, "", "副詞", "然而",
-    ["however", "nevertheless", "nonetheless"],
+    "r-rather", "reading", True, "", "片語", "而不是",
+    ["rather than", "instead of", "as opposed to"],
     [
-        ex("題目", "The plan was risky. However, the council approved it."),
-        ex("文章", "The plan was risky. Nevertheless, the council supported it."),
-        ex("文章", "The plan was risky. Nonetheless, it went ahead."),
+        ex("題目", "She chose to walk rather than take the bus."),
+        ex("文章", "She walked instead of taking the bus."),
+        ex("文章", "They chose wood as opposed to plastic."),
     ],
-    "都是轉折副詞，通常另起一句。however 不等於 but 的位置。",
+    "都是「選 A 不選 B」。rather than 後面常接動詞原形或 V-ing，兩種都看過。",
 ))
 
 CHAINS.append(card(
-    "r-therefore", "reading", False, "", "副詞", "因此",
-    ["therefore", "consequently", "thus"],
+    "r-affect", "reading", True, "", "動詞", "影響",
+    ["affect", "influence", "have an effect on"],
     [
-        ex("題目", "Demand grew, and therefore prices rose."),
-        ex("文章", "Demand grew. Consequently, prices rose."),
-        ex("文章", "Demand grew and thus prices rose."),
+        ex("題目", "How does noise affect sleep?"),
+        ex("文章", "Night-time noise has a strong effect on sleep quality."),
+        ex("文章", "Traffic noise can influence how well people sleep."),
     ],
-    "都表結果。therefore 是副詞，不要把它當成 because。",
+    "affect 是動詞。effect 是名詞，所以要說 have an effect on。",
+    "這個詞性，看一次就留得住。",
 ))
 
 CHAINS.append(card(
-    "r-addition", "reading", False, "", "副詞", "此外",
-    ["in addition", "furthermore", "moreover"],
+    "r-first", "reading", True, "l-first", "片語", "起初",
+    ["at first", "initially"],
     [
-        ex("題目", "Rents are low. In addition, the streets are safe."),
-        ex("文章", "Rents are low. Furthermore, the crime rate is low."),
-        ex("文章", "Rents are low. Moreover, the streets are safe."),
+        ex("題目", "At first, the soil was too poor for wheat."),
+        ex("文章", "The soil was initially too poor for wheat."),
     ],
-    "這三個用來另起一個補充。in addition to 才接名詞。",
+    "都是「一開始」。不是序數 first（第一個），也不是 started（開始做）。",
+))
+
+# --- Listening: 必背 phrases ---
+
+CHAINS.append(card(
+    "l-example", "listening", True, "", "片語", "例如",
+    ["such as", "for example", "including", "for instance"],
+    [
+        ex("卷面", "The centre has facilities such as a café and a shop."),
+        ex("錄音", "There's a café and a shop, for example."),
+        ex("錄音", "The centre has several facilities, including a café and a shop."),
+    ],
+    "卷面 such as，錄音常改成 for example 或 including。舉例不是定義。",
 ))
 
 CHAINS.append(card(
-    "r-purpose", "reading", False, "", "片語", "為了（接動詞）",
-    ["in order to", "so as to"],
-    [
-        ex("題目", "Trees were planted in order to cut noise."),
-        ex("文章", "Trees were planted so as to reduce noise from the road."),
-    ],
-    "後面接原形動詞。目的若是名詞，用 for，不用 in order to。",
-))
-
-CHAINS.append(card(
-    "r-consist", "reading", False, "", "動詞", "由…組成",
-    ["consist of", "be made up of", "be composed of"],
-    [
-        ex("題目", "The committee consists of twelve members."),
-        ex("文章", "The committee is made up of twelve members."),
-        ex("文章", "The group is composed of twelve people."),
-    ],
-    "consist of 沒有被動，不說 is consisted of。",
-    "",
-))
-
-CHAINS.append(card(
-    "r-number", "reading", False, "", "片語", "許多（可數）",
-    ["a large number of", "numerous"],
-    [
-        ex("題目", "A large number of species are at risk."),
-        ex("文章", "Numerous species are under threat."),
-    ],
-    "接可數複數，動詞用複數。the number of 則接單數動詞。",
-))
-
-CHAINS.append(card(
-    "r-amount", "reading", False, "", "片語", "大量（不可數）",
-    ["a great deal of", "a large amount of"],
-    [
-        ex("題目", "The project needs a great deal of money."),
-        ex("文章", "A large amount of funding is required."),
-    ],
-    "接不可數名詞。可數的「很多」要用 a large number of。",
-))
-
-CHAINS.append(card(
-    "r-few", "reading", False, "", "限定詞", "很少（可數，偏少）",
-    ["few", "not many"],
-    [
-        ex("題目", "Few residents supported the plan."),
-        ex("文章", "Not many local people were in favour of the plan."),
-    ],
-    "few 是「少到幾乎沒有」，語氣偏負。a few 是「有一些」，不要混進來。",
-))
-
-CHAINS.append(card(
-    "r-little", "reading", False, "", "限定詞", "很少（不可數）",
-    ["little", "not much"],
-    [
-        ex("題目", "There is little evidence for this claim."),
-        ex("文章", "There is not much evidence to support this view."),
-    ],
-    "little 接不可數，意思是「幾乎沒有」，不是 small。few 才接可數。",
-))
-
-CHAINS.append(card(
-    "r-sufficient", "reading", False, "", "形容詞", "足夠的",
-    ["sufficient", "enough", "adequate"],
-    [
-        ex("題目", "Students do not get sufficient sleep."),
-        ex("文章", "Many students do not get enough sleep."),
-        ex("文章", "Students often do not get adequate sleep in term time."),
-    ],
-    "enough 可放名詞前。adequate 是「還過得去」，程度稍弱。",
-))
-
-CHAINS.append(card(
-    "r-suggest", "reading", False, "", "動詞", "建議、提出",
-    ["suggest", "propose", "put forward"],
-    [
-        ex("題目", "The writer suggests a new tax on plastic."),
-        ex("文章", "The report proposes a charge on plastic bags."),
-        ex("文章", "She puts forward the idea of a plastic tax."),
-    ],
-    "suggest 接 V-ing 或 that 子句，不接 to V。put forward 是片語動詞。",
-    "",
-))
-
-CHAINS.append(card(
-    "r-regard", "reading", False, "", "動詞", "把…視為",
-    ["regard as", "consider", "view as"],
-    [
-        ex("題目", "Many people regard the bridge as a symbol of the city."),
-        ex("文章", "Many people consider the bridge a symbol of the city."),
-        ex("文章", "Residents view the bridge as a symbol of their city."),
-    ],
-    "regard 和 view 要加 as。consider 後面可以不加 as。",
-))
-
-CHAINS.append(card(
-    "r-restrict", "reading", False, "", "動詞", "限制",
-    ["restrict", "limit"],
-    [
-        ex("題目", "The law restricts water use in summer."),
-        ex("文章", "The law limits how much water each household may use."),
-    ],
-    "動詞對動詞，都是「設上限」。limit 也常當名詞。",
-))
-
-CHAINS.append(card(
-    "r-scarce", "reading", False, "", "形容詞", "稀少、難以取得",
-    ["scarce", "in short supply", "hard to find"],
-    [
-        ex("題目", "Fresh water is scarce in the region."),
-        ex("文章", "Clean water is in short supply across the region."),
-        ex("文章", "In this region, clean water is hard to find."),
-    ],
-    "形容詞換成片語，都是「不夠、難取得」。rare 偏「不常見」，不一定是短缺。",
-))
-
-CHAINS.append(card(
-    "r-abundant", "reading", False, "", "形容詞", "豐富、很多",
-    ["abundant", "plentiful"],
-    [
-        ex("題目", "Fish were once abundant in the lake."),
-        ex("文章", "Fish were once plentiful in the lake."),
-    ],
-    "都是「數量多」。不要看成 abandoned（被放棄的）。",
-    "字形很像，意思完全不同。你分得開。",
-))
-
-CHAINS.append(card(
-    "r-entirely", "reading", False, "", "副詞", "完全地",
-    ["entirely", "completely", "wholly"],
-    [
-        ex("題目", "The island is entirely dependent on tourism."),
-        ex("文章", "The island depends wholly on visitors."),
-        ex("文章", "The island is completely dependent on tourism."),
-    ],
-    "副詞對副詞，只加強程度，不改變「依賴」這件事。",
-))
-
-CHAINS.append(card(
-    "r-prior", "reading", False, "", "片語", "在…之前",
-    ["prior to", "before"],
-    [
-        ex("題目", "Prior to the reform, most children worked on farms."),
-        ex("文章", "Before the reform, farm work was common among children."),
-    ],
-    "prior to 較書面，後面接名詞或動名詞。before 還能接子句。",
-))
-
-CHAINS.append(card(
-    "r-drawback", "reading", False, "", "名詞", "缺點",
-    ["drawback", "disadvantage"],
-    [
-        ex("題目", "One drawback of the plan is its cost."),
-        ex("文章", "The main disadvantage of the plan is the high cost."),
-    ],
-    "名詞對名詞。形容詞 disadvantageous 很少在文章裡這樣換。",
-))
-
-CHAINS.append(card(
-    "r-contribute", "reading", False, "", "動詞", "促成（一部分原因）",
-    ["contribute to", "play a part in"],
-    [
-        ex("題目", "Diet contributes to heart disease."),
-        ex("文章", "Diet plays a part in the development of heart disease."),
-    ],
-    "都是「有一份貢獻」，不是唯一原因。lead to 的語氣更直接。",
-))
-
-CHAINS.append(card(
-    "r-prevent", "reading", False, "", "動詞", "防止",
-    ["prevent", "stop"],
-    [
-        ex("題目", "Washing hands can prevent the spread of infection."),
-        ex("文章", "Washing hands can stop infection from spreading."),
-    ],
-    "prevent 和 stop 都可接 from + V-ing。prevent to do 是錯的。",
-))
-
-# --- Listening only ---
-
-CHAINS.append(card(
-    "l-have-to", "listening", False, "", "動詞", "必須",
-    ["have to", "must", "need to"],
+    "l-must", "listening", True, "", "動詞", "必須",
+    ["have to", "must"],
     [
         ex("卷面", "Students must hand in the form by Friday."),
         ex("錄音", "You have to hand the form in by Friday."),
-        ex("錄音", "You'll need to hand it in by Friday."),
     ],
-    "肯定句裡三者都是「得做」。mustn't 是禁止，don't have to 是不必。",
+    "卷上 must，錄音多半說 have to。mustn't 是禁止，don't have to 是不必。",
     "這句錄音不會難倒你。",
 ))
 
 CHAINS.append(card(
-    "l-able", "listening", False, "", "動詞", "能夠",
-    ["can", "be able to"],
+    "l-able", "listening", True, "", "動詞", "能夠",
+    ["be able to", "can"],
     [
         ex("卷面", "Participants can borrow a bicycle."),
         ex("錄音", "You'll be able to borrow a bike for the day."),
     ],
-    "現在或未來常可換。過去某一次真的做成，用 was able to。",
+    "現在或未來常可換。過去某一次真的做成，用 was able to，不只用 could。",
 ))
 
 CHAINS.append(card(
-    "l-a-lot", "listening", False, "", "片語", "很多",
-    ["a lot of", "plenty of", "lots of"],
+    "l-lead", "listening", True, "", "動詞", "導致",
+    ["lead to", "result in", "cause"],
     [
-        ex("卷面", "There is a lot of parking near the hall."),
-        ex("錄音", "There's plenty of parking behind the hall."),
-        ex("錄音", "There are lots of parking spaces behind the hall."),
+        ex("卷面", "Poor sleep can lead to poor concentration."),
+        ex("錄音", "If you don't sleep well, it causes trouble with concentration."),
     ],
-    "肯定句常用這三個。much 多出現在否定句和疑問句。",
+    "卷上 lead to，錄音常改說 cause。方向仍是原因在前，結果在後。",
 ))
 
 CHAINS.append(card(
-    "l-book", "listening", False, "", "動詞", "預訂",
-    ["book", "reserve"],
+    "l-also", "listening", True, "", "片語", "還有、也",
+    ["also", "as well", "as well as", "in addition to"],
     [
-        ex("卷面", "Please book a place before Monday."),
-        ex("錄音", "You'll need to reserve your place by Monday."),
+        ex("卷面", "The ticket covers the tour as well as lunch."),
+        ex("錄音", "The ticket covers the tour, and lunch as well."),
+        ex("錄音", "In addition to the tour, lunch is included."),
     ],
-    "這裡的 book 是動詞「預訂」，不是「書」。",
-    "訂位就這兩個字。",
+    "as well 多放句尾。as well as 和 in addition to 後面接要「加上」的東西。",
 ))
 
 CHAINS.append(card(
-    "l-next-to", "listening", False, "", "介系詞", "在…旁邊",
-    ["next to", "beside", "by"],
+    "l-number", "listening", True, "", "片語", "許多、各種",
+    ["a number of", "many", "numerous", "various"],
+    [
+        ex("卷面", "A number of rooms have a lake view."),
+        ex("錄音", "Many of the rooms look over the lake."),
+        ex("錄音", "There are various rooms you can choose from."),
+    ],
+    "many 是「很多」。various 偏「各式各樣」。several 通常比 numerous 少，不放進這組。",
+))
+
+CHAINS.append(card(
+    "l-setup", "listening", True, "", "動詞", "建立、創辦",
+    ["set up", "establish", "create", "launch"],
+    [
+        ex("卷面", "The club was set up in 2010."),
+        ex("錄音", "They established the club back in 2010."),
+        ex("錄音", "A group of students launched it in 2010."),
+    ],
+    "set up 最口語。卷面常改成 establish、create 或 launch。",
+))
+
+CHAINS.append(card(
+    "l-next", "listening", False, "", "介系詞", "在…旁邊",
+    ["next to", "beside", "alongside"],
     [
         ex("卷面", "The café is next to the library."),
         ex("錄音", "The café is right beside the library."),
-        ex("錄音", "You'll see the café by the library door."),
+        ex("錄音", "There's a path alongside the library."),
     ],
-    "三個都是位置。by Friday 則是「在星期五之前」，要看後面是不是地點。",
-    "",
+    "三個都是旁邊。close to 只表示近，不一定貼著。neighbouring 是形容詞。",
 ))
 
 CHAINS.append(card(
-    "l-opposite", "listening", False, "", "介系詞", "在…對面",
-    ["opposite", "facing"],
+    "l-find", "listening", True, "", "動詞", "發現、查明",
+    ["find out", "discover", "work out", "realise"],
     [
-        ex("卷面", "The station is opposite the park."),
-        ex("錄音", "You'll see the station facing the park, across the road."),
+        ex("卷面", "Please find out what time the museum opens."),
+        ex("錄音", "I discovered the opening time only this morning."),
+        ex("錄音", "I didn't realise the museum opens at ten."),
     ],
-    "是正對面，不是旁邊。next to 和 opposite 要先分開。",
+    "find out 和 discover 是去查。realise 是自己突然明白。",
 ))
 
 CHAINS.append(card(
-    "l-contact", "listening", False, "", "動詞", "聯絡",
-    ["contact", "get in touch with"],
+    "l-now", "listening", True, "", "片語", "目前",
+    ["at the moment", "currently", "now", "at present"],
     [
-        ex("卷面", "Contact the office if you are late."),
-        ex("錄音", "If you're running late, get in touch with the office."),
+        ex("卷面", "All the rooms are currently full."),
+        ex("錄音", "I'm afraid we're fully booked at the moment."),
+        ex("錄音", "At present, every room is taken."),
     ],
-    "contact 直接加人，不加 with。get in touch 才要 with。",
+    "櫃檯最常說 at the moment。today 是「今天」，these days 是「這陣子」，時間比較長。",
+    "這句你聽力已經聽得懂。",
 ))
 
 CHAINS.append(card(
-    "l-ensure", "listening", False, "", "動詞", "確保",
-    ["ensure", "make sure"],
+    "l-famous", "listening", True, "", "形容詞", "著名",
+    ["well known", "famous", "renowned"],
+    [
+        ex("卷面", "The town is well known for its pottery."),
+        ex("錄音", "The town is famous for handmade pottery."),
+    ],
+    "三個都是「有名」。prominent 是「顯眼、重要」，不一定有名。",
+))
+
+CHAINS.append(card(
+    "l-talk", "listening", False, "", "動詞", "談論",
+    ["talk about", "discuss"],
+    [
+        ex("卷面", "In the next session we will discuss fees."),
+        ex("錄音", "Next, we'll talk about the fees."),
+    ],
+    "錄音說 talk about，卷面常寫 discuss。deal with 在這裡不是「談論」。",
+))
+
+CHAINS.append(card(
+    "l-lot", "listening", True, "", "片語", "很多（不可數）",
+    ["a lot of", "much", "plenty of"],
+    [
+        ex("卷面", "There is a lot of parking near the hall."),
+        ex("錄音", "There's plenty of parking behind the hall."),
+        ex("錄音", "There isn't much parking on the street."),
+    ],
+    "肯定句用 a lot of 或 plenty of。much 多在否定句和疑問句。",
+))
+
+CHAINS.append(card(
+    "l-focus", "listening", False, "", "動詞", "致力於",
+    ["work on", "focus on", "concentrate on"],
+    [
+        ex("卷面", "This month the team will focus on the website."),
+        ex("錄音", "This month we're going to work on the website."),
+        ex("錄音", "We'll concentrate on the website and nothing else."),
+    ],
+    "三個都是「把時間花在」。improve 是「改善」，不是這組。",
+))
+
+CHAINS.append(card(
+    "l-deal", "listening", True, "", "動詞", "處理",
+    ["deal with", "cope with", "address"],
+    [
+        ex("卷面", "The course helps you deal with stress."),
+        ex("錄音", "It shows you how to cope with stress at work."),
+    ],
+    "都是「應付問題」。treat 常是「治療」或「對待」，不放進這組。",
+))
+
+CHAINS.append(card(
+    "l-most", "listening", True, "", "限定詞", "大多數",
+    ["most", "the majority of"],
+    [
+        ex("卷面", "Most members prefer morning classes."),
+        ex("錄音", "The majority of our members like morning classes."),
+    ],
+    "後面接複數。錄音說 most，卷面可能寫 the majority of。",
+))
+
+CHAINS.append(card(
+    "l-according", "listening", False, "", "片語", "根據",
+    ["according to", "based on"],
+    [
+        ex("卷面", "The figure is based on last year's survey."),
+        ex("錄音", "According to last year's survey, that's the figure."),
+    ],
+    "都是「依某個來源」。drawn from 是「從裡面抽出」，不放進這組。",
+))
+
+CHAINS.append(card(
+    "l-topic", "listening", True, "", "片語", "主題是",
+    ["be about", "relate to"],
+    [
+        ex("卷面", "The talk will be about local history."),
+        ex("錄音", "The talk relates to the history of the town."),
+    ],
+    "這裡是「內容關於」。不是 deal with 那種「處理問題」。",
+))
+
+CHAINS.append(card(
+    "l-particular", "listening", True, "", "副詞", "尤其",
+    ["in particular", "especially"],
+    [
+        ex("卷面", "I enjoyed the course, in particular the group work."),
+        ex("錄音", "I liked the course, especially the group work."),
+    ],
+    "都是「特別是這一點」。mainly 是「主要地」，範圍更大。",
+))
+
+CHAINS.append(card(
+    "l-ensure", "listening", True, "", "動詞", "確保",
+    ["make sure", "ensure"],
     [
         ex("卷面", "Please ensure that the door is locked."),
         ex("錄音", "Please make sure you lock the door when you leave."),
     ],
-    "卷面偏 ensure，錄音偏 make sure。後面都是一件要確認的事。",
+    "卷面偏 ensure，錄音偏 make sure。check 只是「看一下」，程度較弱。",
 ))
 
 CHAINS.append(card(
-    "l-children", "listening", False, "", "名詞", "小孩",
-    ["children", "kids"],
+    "l-try", "listening", True, "", "動詞", "試圖",
+    ["try to", "aim to", "attempt to"],
     [
-        ex("卷面", "The class is for children under eight."),
-        ex("錄音", "It's for kids under eight."),
+        ex("卷面", "We aim to reply within one day."),
+        ex("錄音", "We'll try to get back to you within a day."),
     ],
-    "kids 是口語。卷面寫 children 時，錄音常說 kids，指同一群人。",
+    "卷面 aim to 或 attempt to，錄音幾乎都說 try to。",
 ))
 
 CHAINS.append(card(
-    "l-bicycle", "listening", False, "", "名詞", "腳踏車",
-    ["bicycle", "bike", "cycle"],
+    "l-rise", "listening", False, "", "動詞", "上升",
+    ["go up", "rise", "increase", "grow"],
+    [
+        ex("卷面", "The number of members increased last year."),
+        ex("錄音", "Membership rose by about forty people last year."),
+        ex("錄音", "Numbers went up again in the summer."),
+    ],
+    "錄音常說 went up 或 rose。rise 的過去式是 rose，不是 rised。",
+))
+
+# --- Listening: 必背 words ---
+
+CHAINS.append(card(
+    "l-research", "listening", True, "", "名詞", "研究",
+    ["research", "studies"],
+    [
+        ex("卷面", "The research was carried out in 2019."),
+        ex("錄音", "We carried out the studies in 2019."),
+    ],
+    "同一份調查，卷面 research，錄音 studies。subjects 是「科目」，report 是「報告」。",
+))
+
+CHAINS.append(card(
+    "l-bike", "listening", True, "", "名詞", "腳踏車",
+    ["bikes", "bicycles", "cycles"],
     [
         ex("卷面", "You may leave your bicycle by the gate."),
         ex("錄音", "You can leave your bike just by the gate."),
         ex("錄音", "There's space for about twenty cycles outside."),
     ],
     "英式口語常說 bike 或 cycle。一併聽單複數。",
-    "這組在表格題很常見，你抓得到。",
+    "表格題很常見，你抓得到。",
 ))
 
 CHAINS.append(card(
-    "l-photo", "listening", False, "", "名詞", "照片",
-    ["photograph", "photo"],
+    "l-job", "listening", True, "", "名詞", "工作、任務",
+    ["job", "task"],
+    [
+        ex("卷面", "The main task is to welcome guests."),
+        ex("錄音", "Your main job is to welcome the guests."),
+    ],
+    "這裡是「要做的那件事」。working 是動作，不是這兩個名詞。",
+))
+
+CHAINS.append(card(
+    "l-large", "listening", True, "", "形容詞", "大的",
+    ["large", "vast"],
+    [
+        ex("卷面", "A large number of people use the path."),
+        ex("錄音", "A vast number of people use that path in summer."),
+    ],
+    "都是「很大」。biggest 是最高級。great 常常是「很棒」，不是體積大。",
+))
+
+CHAINS.append(card(
+    "l-carry", "listening", False, "", "動詞", "運送",
+    ["carry", "transport"],
+    [
+        ex("卷面", "The boats transport visitors to the island."),
+        ex("錄音", "The boats carry visitors over to the island."),
+    ],
+    "都是「把人或東西運過去」。不是 carry on（繼續）。",
+))
+
+CHAINS.append(card(
+    "l-cost", "listening", False, "", "名詞", "費用、價格",
+    ["cost", "price"],
+    [
+        ex("卷面", "The cost of a ticket is twelve pounds."),
+        ex("錄音", "The price of a ticket is twelve pounds."),
+    ],
+    "買東西時兩個常互換。cost 還能指「代價」，price 多半是標價。",
+))
+
+CHAINS.append(card(
+    "l-show", "listening", True, "", "動詞", "顯示",
+    ["show", "display", "demonstrate"],
+    [
+        ex("卷面", "The figures show a rise in visitors."),
+        ex("錄音", "These numbers demonstrate that more people are coming."),
+        ex("錄音", "The results are displayed on the board by the door."),
+    ],
+    "show 和 demonstrate 是「表明」。display 是「展示出來」。prove 是「證明」，更強。",
+))
+
+CHAINS.append(card(
+    "l-produce", "listening", True, "", "詞性轉換", "製造",
+    ["produce", "production"],
+    [
+        ex("卷面", "Local production of cheese has fallen."),
+        ex("錄音", "They produce less cheese locally than before."),
+    ],
+    "produce 是動詞，production 是名詞。位置不同，意思仍是「生產」。",
+))
+
+CHAINS.append(card(
+    "l-create", "listening", False, "", "動詞", "製造、做出",
+    ["create", "produce"],
+    [
+        ex("卷面", "The workshop creates about thirty pots a week."),
+        ex("錄音", "They produce about thirty pots every week."),
+    ],
+    "在「做出物品」時可換。create 也可指「創立」，produce 比較像產出。",
+))
+
+CHAINS.append(card(
+    "l-result", "listening", True, "", "名詞", "結果",
+    ["result", "consequence", "effect"],
+    [
+        ex("卷面", "One result of the ban was cleaner air."),
+        ex("錄音", "A consequence of the ban was cleaner air in the centre."),
+        ex("錄音", "The effect was cleaner air in the town centre."),
+    ],
+    "三個都是名詞「結果」。leads 是動詞，而且還有「鉛」的意思，不放進這組。",
+))
+
+# --- Listening: 常見 + 聽讀皆有 ---
+
+CHAINS.append(card(
+    "l-because", "listening", True, "", "片語", "因為",
+    ["because of", "due to"],
+    [
+        ex("卷面", "The museum is closed because of repairs."),
+        ex("錄音", "We're shut today due to repair work."),
+    ],
+    "兩個都接名詞。because 才接子句。",
+))
+
+CHAINS.append(card(
+    "l-approx", "listening", True, "", "副詞", "大約",
+    ["around", "approximately"],
+    [
+        ex("卷面", "The talk lasts approximately one hour."),
+        ex("錄音", "The talk takes around an hour."),
+    ],
+    "卷面寫 approximately，耳朵準備 around。這裡不是「在附近」。",
+))
+
+CHAINS.append(card(
+    "l-hard", "listening", True, "", "形容詞", "困難",
+    ["difficult", "hard"],
+    [
+        ex("卷面", "Many learners find the first week difficult."),
+        ex("錄音", "The first week is hard for a lot of people."),
+    ],
+    "hard 在這裡是「難」，不是「堅硬」。harder 是比較級，程度不一樣。",
+))
+
+CHAINS.append(card(
+    "l-photo", "listening", True, "", "名詞", "照片",
+    ["photographs", "photos"],
     [
         ex("卷面", "Visitors must not take photographs inside."),
         ex("錄音", "Please don't take photos once you're inside."),
     ],
-    "photograph 和 photo 都是照片。picture 有時是圖畫，所以不放進這組。",
+    "兩個都是照片。picture 有時是圖畫，所以不放進這組。",
 ))
 
 CHAINS.append(card(
-    "l-per-week", "listening", False, "", "片語", "每週",
-    ["per week", "a week"],
+    "l-first", "listening", True, "r-first", "片語", "起初",
+    ["at first", "initially"],
     [
-        ex("卷面", "The rent is £90 per week."),
-        ex("錄音", "The rent is ninety pounds a week."),
+        ex("卷面", "At first, the room will feel cold."),
+        ex("錄音", "The room feels cold initially, then it warms up."),
     ],
-    "卷面寫 per week，錄音說 a week。數字和單位要一起聽。",
-    "",
-))
-
-CHAINS.append(card(
-    "l-free", "listening", False, "", "形容詞", "免費",
-    ["free of charge", "free", "at no cost"],
-    [
-        ex("卷面", "Entry is free of charge for students."),
-        ex("錄音", "Students can come in free."),
-        ex("錄音", "Students get in at no cost."),
-    ],
-    "free of charge 才確定是免費。單獨的 free 也可能是「有空」。",
-))
-
-CHAINS.append(card(
-    "l-near", "listening", False, "", "介系詞", "靠近",
-    ["near", "close to", "not far from"],
-    [
-        ex("卷面", "The hostel is near the station."),
-        ex("錄音", "The hostel is very close to the station."),
-        ex("錄音", "It's not far from the railway station."),
-    ],
-    "near 直接接名詞。close 要加 to。nearby 不能再接一個地方。",
-))
-
-CHAINS.append(card(
-    "l-help", "listening", False, "", "動詞", "幫助",
-    ["help", "assist"],
-    [
-        ex("卷面", "Staff will assist you with your bags."),
-        ex("錄音", "Our staff will help you with your luggage."),
-    ],
-    "卷面用較正式的 assist，錄音用 help。luggage 是英式「行李」。",
-))
-
-CHAINS.append(card(
-    "l-arrive", "listening", False, "", "動詞", "抵達",
-    ["arrive at", "get to", "reach"],
-    [
-        ex("卷面", "Please arrive at the dock by 8:15."),
-        ex("錄音", "Please get to the dock by quarter past eight."),
-        ex("錄音", "You should reach the dock by quarter past eight."),
-    ],
-    "小地方用 arrive at，城市用 arrive in。get to 和 reach 直接接地點。",
-    "八點十五，你聽得懂。",
-))
-
-CHAINS.append(card(
-    "l-depart", "listening", False, "", "動詞", "離開、出發",
-    ["depart", "leave", "set off"],
-    [
-        ex("卷面", "The coach will depart at 9 a.m."),
-        ex("錄音", "The coach leaves at nine."),
-        ex("錄音", "We'll set off at nine in the morning."),
-    ],
-    "depart 多在卷面。set off 是動身，後面用 from 或 for。",
-))
-
-CHAINS.append(card(
-    "l-collect", "listening", False, "", "動詞", "領取",
-    ["collect", "pick up"],
-    [
-        ex("卷面", "Where do students collect their cards?"),
-        ex("錄音", "You can pick the cards up from reception."),
-    ],
-    "pick up 的代名詞放中間：pick them up，不說 pick up them。",
-))
-
-CHAINS.append(card(
-    "l-immediately", "listening", False, "", "副詞", "立刻",
-    ["immediately", "straight away", "at once"],
-    [
-        ex("卷面", "Please report any damage immediately."),
-        ex("錄音", "If something is damaged, tell us straight away."),
-        ex("錄音", "Tell us at once if anything is damaged."),
-    ],
-    "straight away 是英式口語。卷面較常印 immediately。",
-))
-
-CHAINS.append(card(
-    "l-advance", "listening", False, "", "片語", "事先",
-    ["in advance", "beforehand", "ahead of time"],
-    [
-        ex("卷面", "Tickets must be bought in advance."),
-        ex("錄音", "You need to buy your tickets beforehand."),
-        ex("錄音", "Please buy tickets ahead of time. We don't sell them on the day."),
-    ],
-    "三個都是「先做，而不是當天」。in advance of 後面才接名詞。",
-))
-
-CHAINS.append(card(
-    "l-cancel", "listening", False, "", "動詞", "取消",
-    ["cancel", "call off"],
-    [
-        ex("卷面", "The trip will be cancelled if it rains."),
-        ex("錄音", "If it rains, we'll call the trip off."),
-    ],
-    "英式過去式、過去分詞是 cancelled。call it off，代名詞放中間。",
-    "",
-))
-
-CHAINS.append(card(
-    "l-straight", "listening", False, "", "片語", "直走",
-    ["go straight on", "carry straight on"],
-    [
-        ex("卷面", "Go straight on past the church."),
-        ex("錄音", "Carry straight on past the church. The hall is on your left."),
-    ],
-    "straight on 是英式「直走」。左邊說 on your left。",
-    "",
+    "都是「一開始的時候」。不是 first floor，也不是 started。",
 ))
 
 
 def validate() -> None:
-    assert len(CHAINS) == 80, len(CHAINS)
+    ids = [c["id"] for c in CHAINS]
+    assert len(ids) == len(set(ids)), "duplicate id"
     reading = [c for c in CHAINS if c["section"] == "reading"]
     listening = [c for c in CHAINS if c["section"] == "listening"]
-    assert len(reading) == 40, len(reading)
-    assert len(listening) == 40, len(listening)
-    ids = [c["id"] for c in CHAINS]
-    assert len(ids) == len(set(ids))
-    both = [c for c in CHAINS if c["both"]]
-    assert len(both) == 36, len(both)
+    assert reading and listening
     for c in CHAINS:
         assert 2 <= len(c["examples"]) <= 3, c["id"]
         assert 2 <= len(c["members"]) <= 4, c["id"]
         assert c["zh"] and c["swap"] and c["pos"]
-        if c["both"]:
+        if c["twin"]:
             assert c["twin"] in ids, c["id"]
-        for member in c["members"]:
-            assert member == member.strip() and member
+        blob = " ".join(e["text"].lower() for e in c["examples"])
         for item in c["examples"]:
             assert item["label"] in {"題目", "文章", "卷面", "錄音"}
             assert item["text"].endswith((".", "?"))
             if c["section"] == "reading":
                 assert item["label"] in {"題目", "文章"}
+                assert "'" not in item["text"], c["id"]
             else:
                 assert item["label"] in {"卷面", "錄音"}
+        # every member's first word, or a close form, should appear somewhere
+        # not enforced: inflections and word-class swaps are intentional
+        assert blob
+    print(
+        f"{len(CHAINS)} chains  reading {len(reading)}  listening {len(listening)}  "
+        f"聽讀皆有 {sum(c['both'] for c in CHAINS)}"
+    )
 
 
 if __name__ == "__main__":
     validate()
-    print(f"{len(CHAINS)} chains ok")

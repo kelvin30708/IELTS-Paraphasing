@@ -78,6 +78,15 @@ async def synth(job: dict, sem: asyncio.Semaphore, manifest: dict) -> str:
     digest = key(job["voice"], job["text"], job["rate"])
     if dest.exists() and dest.stat().st_size > 400 and manifest.get(job["audio"]) == digest:
         return "skip"
+    for old_path, old_digest in list(manifest.items()):
+        if old_digest != digest or old_path == job["audio"]:
+            continue
+        src = ROOT / old_path
+        if src.exists() and src.stat().st_size > 400:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(src.read_bytes())
+            manifest[job["audio"]] = digest
+            return "reuse"
     async with sem:
         raw = dest.with_suffix(".raw.mp3")
         raw.parent.mkdir(parents=True, exist_ok=True)
