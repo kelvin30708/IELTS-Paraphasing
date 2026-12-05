@@ -87,10 +87,15 @@ button { cursor: pointer; }
   transition: width 0.25s ease;
 }
 
-.section-bars {
+.section-bars, .tier-bars {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+.tier-bars {
+  grid-template-columns: 1fr 1fr 1fr;
+  margin-top: 6px;
 }
 
 .section-bars > div { min-width: 0; }
@@ -198,6 +203,19 @@ button { cursor: pointer; }
 
 .badge.both { background: var(--both-soft); color: var(--both); }
 .badge.pos { background: var(--blue-soft); color: var(--blue); }
+.badge.syn { background: var(--both-soft); color: var(--both); }
+.badge.near { background: var(--review-soft); color: var(--review); }
+.badge.trap { background: var(--seal-soft); color: var(--seal); }
+.badge.tier { background: #efe7da; color: var(--ink); }
+
+.pager {
+  width: 100%;
+  min-height: 44px;
+  margin: 8px 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
 
 .chain {
   margin: 0 0 6px;

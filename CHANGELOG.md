@@ -55,3 +55,15 @@
 - 聽力：be able to = can、also = as well as、a number of = many、set up = establish、next to = beside、find out = discover、at the moment = currently、well known = famous、talk about = discuss、a lot of = plenty of、work on = focus on、deal with = cope with、most = the majority of、according to = based on、be about = relate to、in particular = especially、try to = aim to、bikes = bicycles、job = task、large = vast、carry = transport、cost = price、produce = production、create = produce、result = consequence、because of = due to、around = approximately、difficult = hard、at first = initially
 
 保留但依 CSV 改過成員的：such as、lead to、because of、in addition、in order to、take place、a number of、however、research、similar、require、affect、show、make sure、photographs。音檔只重做新句子和新詞，沒改的句子沿用原本的 mp3。
+
+## 第 5 輪（常見／進階例句）
+
+抽查常見和進階後，單字被放進「collected data on prefer」這種句子，動詞、形容詞都不通。全部改成引用原詞的對照句（題目說「A」，文章說「B」），任何詞性都通。片語表整理過的鏈標成同義，並註明鏈上若夾了詞性不對的形式就不要跟著換。自動對出來的單字預設近義，不假裝是完全同義。
+
+## 第 6 輪（關係標籤）
+
+抽查進階時，remain / retain、handwriting / writing 被字形相似度誤標成易混淆。改為：只有明確的假同義才標易混淆（interest / increase、europe / europeans、bread / meat、shorter / suddenly、called / name、first / started、easier / soft、amerind / indian 等）。同一詞族或一個詞包含另一個詞，標近義。programme / programs、neighbourhoods / neighbourhoods 這類只差英美拼法或單複數，標同義。
+
+## 第 7 輪（大量卡片的速度與語音）
+
+1410 張卡先顯示 24 張，其餘按「再顯示」。篩選有程度（必背／常見／進階）、關係（同義／近義／易混淆）、搜尋。進度條有全部、閱讀、聽力，以及三個程度，重新整理後仍在。4830 個 mp3 都在，單聲道 48 kbps。音檔約 82 MB，整個站約 83 MB。

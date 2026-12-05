@@ -17,7 +17,7 @@ import edge_tts
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "chains.json"
 MANIFEST = ROOT / "audio" / "manifest.json"
-CONCURRENCY = 6
+CONCURRENCY = 8
 
 
 def key(voice: str, text: str, rate: str) -> str:

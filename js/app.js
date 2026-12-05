@@ -1,11 +1,17 @@
-const KEY = "ielts-para-progress-v1";
+const KEY = "ielts-para-progress-v2";
+const PAGE = 24;
 const player = new Audio();
 let chains = [];
 let progress = loadProgress();
 let filter = "all";
 let view = "all";
+let tier = "all";
+let relation = "all";
 let query = "";
+let shown = PAGE;
 let playingButton = null;
+
+const REL = { syn: "同義", near: "近義", trap: "易混淆" };
 
 player.preload = "none";
 player.addEventListener("ended", clearPlaying);
@@ -87,10 +93,9 @@ function countsFor(list) {
   return { learned, review, total: list.length, fresh: list.length - learned - review };
 }
 
-function setBar(fillId, barId, learned, total) {
+function setBar(fill, bar, learned, total) {
   const pct = total ? (learned / total) * 100 : 0;
-  document.getElementById(fillId).style.width = pct + "%";
-  const bar = document.getElementById(barId);
+  fill.style.width = (learned > 0 ? Math.max(pct, 1.5) : 0) + "%";
   bar.setAttribute("aria-valuenow", String(learned));
   bar.setAttribute("aria-valuemax", String(total));
 }
@@ -105,13 +110,34 @@ function renderProgress() {
   document.getElementById("overall-meta").textContent = `再看 ${all.review} · 未學 ${all.fresh}`;
   document.getElementById("reading-count").textContent = `${read.learned}/${read.total}`;
   document.getElementById("listening-count").textContent = `${hear.learned}/${hear.total}`;
-  setBar("overall-fill", "overall-bar", all.learned, all.total);
-  setBar("reading-fill", "reading-bar", read.learned, read.total);
-  setBar("listening-fill", "listening-bar", hear.learned, hear.total);
+  setBar(document.getElementById("overall-fill"), document.getElementById("overall-bar"), all.learned, all.total);
+  setBar(document.getElementById("reading-fill"), document.getElementById("reading-bar"), read.learned, read.total);
+  setBar(document.getElementById("listening-fill"), document.getElementById("listening-bar"), hear.learned, hear.total);
+
+  const host = document.getElementById("tier-bars");
+  host.replaceChildren();
+  for (const name of ["必背", "常見", "進階"]) {
+    const bucket = chains.filter((chain) => chain.tier === name);
+    const stat = countsFor(bucket);
+    const box = el("div");
+    const label = el("div", "bar-label");
+    label.append(el("span", "", name), el("span", "", `${stat.learned}/${stat.total}`));
+    const track = el("div", "track slim");
+    track.id = `tier-${name}`;
+    track.setAttribute("role", "progressbar");
+    track.setAttribute("aria-label", name + "已會");
+    const fill = el("span");
+    track.append(fill);
+    setBar(fill, track, stat.learned, stat.total);
+    box.append(label, track);
+    host.append(box);
+  }
 }
 
 function matches(chain) {
   if (view !== "all" && chain.section !== view) return false;
+  if (tier !== "all" && chain.tier !== tier) return false;
+  if (relation !== "all" && chain.relation !== relation) return false;
   const state = progress[chain.id] || "new";
   if (filter === "new" && state !== "new") return false;
   if (filter === "learned" && state !== "learned") return false;
@@ -121,7 +147,8 @@ function matches(chain) {
   const blob = [
     chain.zh,
     chain.swap,
-    chain.cheer,
+    chain.tier,
+    REL[chain.relation] || "",
     ...chain.members.map((member) => member.text),
     ...chain.examples.map((example) => example.text),
   ].join(" ").toLowerCase();
@@ -132,46 +159,27 @@ function mark(id, next) {
   if (progress[id] === next) delete progress[id];
   else progress[id] = next;
   saveProgress();
+  renderProgress();
   const chain = chains.find((item) => item.id === id);
-  const card = document.getElementById(id);
-  const stillVisible = chain && matches(chain);
-  if (card && stillVisible) {
-    card.classList.toggle("is-learned", progress[id] === "learned");
-    card.classList.toggle("is-review", progress[id] === "review");
-    card.querySelector(".got").setAttribute("aria-pressed", String(progress[id] === "learned"));
-    card.querySelector(".rev").setAttribute("aria-pressed", String(progress[id] === "review"));
-  } else if (card) {
-    const section = card.parentElement;
-    card.remove();
-    for (const head of section.querySelectorAll(".section-head")) {
-      const next = head.nextElementSibling;
-      if (!next || next.classList.contains("section-head")) head.remove();
-    }
-    if (!section.querySelector(".card")) {
-      section.append(el("p", "empty", "這個篩選下面沒有卡片。換一個看看。"));
-    } else {
-      for (const head of section.querySelectorAll(".section-head")) {
-        let count = 0;
-        let node = head.nextElementSibling;
-        while (node && !node.classList.contains("section-head")) {
-          if (node.classList.contains("card")) count += 1;
-          node = node.nextElementSibling;
-        }
-        const label = head.querySelector("span");
-        if (label) label.textContent = `${count} 組`;
-      }
+  if (chain && !matches(chain)) renderList();
+  else {
+    const card = document.getElementById(id);
+    if (card) {
+      card.classList.toggle("is-learned", progress[id] === "learned");
+      card.classList.toggle("is-review", progress[id] === "review");
+      card.querySelector(".got").setAttribute("aria-pressed", String(progress[id] === "learned"));
+      card.querySelector(".rev").setAttribute("aria-pressed", String(progress[id] === "review"));
     }
   }
-  renderProgress();
 }
 
 function renderCard(chain) {
   const state = progress[chain.id] || "";
   const card = el("article", "card" + (state === "learned" ? " is-learned" : "") + (state === "review" ? " is-review" : ""));
   card.id = chain.id;
-
   const badges = el("div", "badges");
-  badges.append(el("span", "badge", "必背"));
+  badges.append(el("span", "badge tier", chain.tier));
+  badges.append(el("span", "badge " + chain.relation, REL[chain.relation] || chain.relation));
   if (chain.both) badges.append(el("span", "badge both", "聽讀皆有"));
   badges.append(el("span", "badge pos", chain.pos));
   card.append(badges);
@@ -185,8 +193,7 @@ function renderCard(chain) {
     chainLine.append(wrap);
   });
   card.append(chainLine);
-  card.append(el("p", "zh", chain.zh));
-
+  if (chain.zh) card.append(el("p", "zh", chain.zh));
   for (const example of chain.examples) {
     const row = el("div", "example");
     row.append(el("span", "tag", example.label));
@@ -194,26 +201,7 @@ function renderCard(chain) {
     row.append(playButton(example.audio, example.text));
     card.append(row);
   }
-
   card.append(el("p", "swap", chain.swap));
-  if (chain.cheer) card.append(el("p", "cheer", chain.cheer));
-
-  if (chain.twin) {
-    const twin = chains.find((item) => item.id === chain.twin);
-    const button = el("button", "twin", twin && twin.section === "listening" ? "聽力裡的這組" : "閱讀裡的這組");
-    button.type = "button";
-    button.addEventListener("click", () => {
-      view = twin.section;
-      filter = "all";
-      query = "";
-      const input = document.getElementById("search");
-      if (input) input.value = "";
-      renderCards();
-      const target = document.getElementById(chain.twin);
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-    card.append(button);
-  }
 
   const actions = el("div", "actions");
   const got = el("button", "got", "已會");
@@ -229,79 +217,131 @@ function renderCard(chain) {
   return card;
 }
 
+function chipRow(hostClass, options, current, onPick) {
+  const row = el("div", hostClass);
+  for (const [id, label] of options) {
+    const button = el("button", hostClass === "views" ? "view" : "chip", label);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(current === id));
+    button.addEventListener("click", () => onPick(id));
+    row.append(button);
+  }
+  return row;
+}
+
 function renderCards() {
   const main = document.getElementById("app");
+  const keepQuery = query;
   main.replaceChildren();
-
-  const lede = el("p", "lede", "必背，加上聽力和閱讀都會換的說法。例句是自寫的英式英語。點喇叭聽，點已會或再看，進度留在這台裝置。");
-  main.append(lede);
-
+  main.append(el("p", "lede", "同義才能換。近義要看詞性。易混淆是看起來像一對、其實不能換。"));
   const tools = el("div", "tools");
-  const views = el("div", "views");
-  for (const [id, label] of [["all", "全部"], ["reading", "閱讀"], ["listening", "聽力"]]) {
-    const button = el("button", "view", label);
-    button.type = "button";
-    button.setAttribute("aria-pressed", String(view === id));
-    button.addEventListener("click", () => {
-      view = id;
-      renderCards();
-    });
-    views.append(button);
-  }
-  const filters = el("div", "filters");
-  for (const [id, label] of [["all", "全部狀態"], ["new", "未學"], ["learned", "已會"], ["review", "再看"], ["both", "聽讀皆有"]]) {
+  const topFilters = el("div", "filters");
+  const spec = [
+    ["sec", "all", "全部", view],
+    ["sec", "reading", "閱讀", view],
+    ["sec", "listening", "聽力", view],
+    ["tier", "all", "全部程度", tier],
+    ["tier", "必背", "必背", tier],
+    ["tier", "常見", "常見", tier],
+    ["tier", "進階", "進階", tier],
+  ];
+  for (const [group, value, label, current] of spec) {
     const button = el("button", "chip", label);
     button.type = "button";
-    button.setAttribute("aria-pressed", String(filter === id));
+    button.setAttribute("aria-pressed", String(current === value));
     button.addEventListener("click", () => {
-      filter = id;
+      if (group === "sec") view = value;
+      else tier = value;
+      shown = PAGE;
       renderCards();
     });
-    filters.append(button);
+    topFilters.append(button);
   }
+  const lower = el("div", "filters");
+  const spec2 = [
+    ["rel", "all", "全部關係", relation],
+    ["rel", "syn", "同義", relation],
+    ["rel", "near", "近義", relation],
+    ["rel", "trap", "易混淆", relation],
+    ["st", "all", "全部狀態", filter],
+    ["st", "new", "未學", filter],
+    ["st", "learned", "已會", filter],
+    ["st", "review", "再看", filter],
+    ["st", "both", "聽讀皆有", filter],
+  ];
+  for (const [group, value, label, current] of spec2) {
+    const button = el("button", "chip", label);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(current === value));
+    button.addEventListener("click", () => {
+      if (group === "rel") relation = value;
+      else filter = value;
+      shown = PAGE;
+      renderCards();
+    });
+    lower.append(button);
+  }
+  tools.append(topFilters, lower);
   const search = document.createElement("input");
   search.id = "search";
   search.className = "search";
   search.type = "search";
   search.placeholder = "搜尋英文或中文";
-  search.value = query;
+  search.value = keepQuery;
   search.addEventListener("input", () => {
     query = search.value.trim().toLowerCase();
-    renderList(main);
+    shown = PAGE;
+    renderList();
   });
-  tools.append(views, filters, search);
+  tools.append(search);
   main.append(tools);
-  renderList(main);
+  renderList();
   main.append(footer());
 }
 
-function renderList(main) {
+function renderList() {
+  const main = document.getElementById("app");
   const existing = document.getElementById("list");
   if (existing) existing.remove();
-  const list = el("div", "");
+  const list = el("div");
   list.id = "list";
-  const shown = chains.filter(matches);
-  if (!shown.length) {
+  const matched = chains.filter(matches);
+  const slice = matched.slice(0, shown);
+  if (!slice.length) {
     list.append(el("p", "empty", "這個篩選下面沒有卡片。換一個看看。"));
   } else {
-    for (const section of ["reading", "listening"]) {
-      const group = shown.filter((chain) => chain.section === section);
-      if (!group.length) continue;
-      const head = el("div", "section-head");
-      head.append(el("h2", "", section === "reading" ? "閱讀" : "聽力"));
-      head.append(el("span", "", `${group.length} 組`));
-      list.append(head);
-      group.forEach((chain) => list.append(renderCard(chain)));
+    let last = "";
+    slice.forEach((chain) => {
+      const head = chain.section === "reading" ? "閱讀" : "聽力";
+      if (view === "all" && head !== last) {
+        const bar = el("div", "section-head");
+        bar.append(el("h2", "", head));
+        bar.append(el("span", "", `${matched.filter((item) => (item.section === "reading" ? "閱讀" : "聽力") === head).length} 組符合`));
+        list.append(bar);
+        last = head;
+      }
+      list.append(renderCard(chain));
+    });
+    const note = el("p", "zh", `顯示 ${slice.length} / ${matched.length} 組`);
+    list.append(note);
+    if (slice.length < matched.length) {
+      const more = el("button", "pager", `再顯示 ${Math.min(PAGE, matched.length - slice.length)} 組`);
+      more.type = "button";
+      more.addEventListener("click", () => {
+        shown += PAGE;
+        renderList();
+      });
+      list.append(more);
     }
   }
-  const foot = document.querySelector(".foot");
+  const foot = main.querySelector(".foot");
   if (foot) main.insertBefore(list, foot);
   else main.append(list);
 }
 
 function footer() {
   const foot = el("footer", "foot");
-  foot.append(el("p", "", "例句皆為自寫，不是劍橋原文。進度只存在這台瀏覽器，換手機或清除資料就會歸零。"));
+  foot.append(el("p", "", "例句皆為自寫，不是劍橋原文。易混淆的中文標註常常是錯的，以卡片上的說明為準。進度只存在這台瀏覽器。"));
   const reset = el("button", "", "清除本機進度");
   reset.type = "button";
   reset.addEventListener("click", () => {
@@ -316,8 +356,7 @@ function footer() {
 }
 
 function showError(message) {
-  const main = document.getElementById("app");
-  main.replaceChildren(el("p", "error-box", message));
+  document.getElementById("app").replaceChildren(el("p", "error-box", message));
 }
 
 async function init() {
