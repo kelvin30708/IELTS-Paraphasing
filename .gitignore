@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.herenow/
+*.raw.mp3
+.DS_Store

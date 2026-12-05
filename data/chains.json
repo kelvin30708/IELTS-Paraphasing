@@ -1,0 +1,3399 @@
+{
+  "title": "雅思同義替換",
+  "learner": "閱讀 5.5、聽力 6.5，目標總分 7.5",
+  "counts": {
+    "total": 80,
+    "reading": 40,
+    "listening": 40
+  },
+  "chains": [
+    {
+      "id": "r-increase",
+      "section": "reading",
+      "both": true,
+      "twin": "l-increase",
+      "pos": "動詞",
+      "zh": "增加、上升",
+      "members": [
+        {
+          "text": "increase",
+          "audio": "audio/m/increase.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "rise",
+          "audio": "audio/m/rise.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "grow",
+          "audio": "audio/m/grow.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The graph shows that car use increased after 1990.",
+          "audio": "audio/e/sonia/r-increase-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The proportion of journeys made by car rose after 1990.",
+          "audio": "audio/e/ryan/r-increase-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Car travel grew steadily over the following decade.",
+          "audio": "audio/e/ryan/r-increase-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "動詞對動詞。rise 的過去式是 rose，不是 rised。",
+      "cheer": "圖表題的基本功，你對得起來。"
+    },
+    {
+      "id": "l-increase",
+      "section": "listening",
+      "both": true,
+      "twin": "r-increase",
+      "pos": "動詞",
+      "zh": "增加、上升",
+      "members": [
+        {
+          "text": "increase",
+          "audio": "audio/m/increase.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "rise",
+          "audio": "audio/m/rise.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "grow",
+          "audio": "audio/m/grow.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The number of members increased last year.",
+          "audio": "audio/e/sonia/l-increase-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "Membership rose by about forty people last year.",
+          "audio": "audio/e/ryan/l-increase-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "聽力數字後面常接 rose，不要只等 increased。",
+      "cheer": "會員、價錢、人數，聽到 rose 就是變多。"
+    },
+    {
+      "id": "r-decrease",
+      "section": "reading",
+      "both": true,
+      "twin": "l-decrease",
+      "pos": "動詞",
+      "zh": "減少、下降",
+      "members": [
+        {
+          "text": "decrease",
+          "audio": "audio/m/decrease.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "fall",
+          "audio": "audio/m/fall.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "drop",
+          "audio": "audio/m/drop.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "decline",
+          "audio": "audio/m/decline.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Why did local fish numbers decrease?",
+          "audio": "audio/e/sonia/r-decrease-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Fish stocks fell as the water became warmer.",
+          "audio": "audio/e/ryan/r-decrease-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Catches declined sharply within ten years.",
+          "audio": "audio/e/ryan/r-decrease-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "動詞對動詞。fall 的過去式是 fell。decline 也可當名詞。",
+      "cheer": "下降這組和上升是一對，一起記更快。"
+    },
+    {
+      "id": "l-decrease",
+      "section": "listening",
+      "both": true,
+      "twin": "r-decrease",
+      "pos": "動詞",
+      "zh": "減少、下降",
+      "members": [
+        {
+          "text": "decrease",
+          "audio": "audio/m/decrease.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "fall",
+          "audio": "audio/m/fall.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "drop",
+          "audio": "audio/m/drop.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "decline",
+          "audio": "audio/m/decline.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Ticket sales decreased in winter.",
+          "audio": "audio/e/sonia/l-decrease-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "Fewer tickets were sold in winter. Sales dropped.",
+          "audio": "audio/e/ryan/l-decrease-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "錄音用 fell 或 dropped，卷面常寫 decreased。",
+      "cheer": ""
+    },
+    {
+      "id": "r-lead",
+      "section": "reading",
+      "both": true,
+      "twin": "l-lead",
+      "pos": "動詞",
+      "zh": "導致",
+      "members": [
+        {
+          "text": "lead to",
+          "audio": "audio/m/lead-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "result in",
+          "audio": "audio/m/result-in.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "cause",
+          "audio": "audio/m/cause.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "bring about",
+          "audio": "audio/m/bring-about.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "What can lead to soil erosion?",
+          "audio": "audio/e/sonia/r-lead-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Cutting down trees results in serious soil erosion.",
+          "audio": "audio/e/ryan/r-lead-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Heavy rain can bring about the loss of topsoil.",
+          "audio": "audio/e/ryan/r-lead-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "都是「A 造成 B」。result from 方向相反，不要放進這組。",
+      "cheer": ""
+    },
+    {
+      "id": "l-lead",
+      "section": "listening",
+      "both": true,
+      "twin": "r-lead",
+      "pos": "動詞",
+      "zh": "導致",
+      "members": [
+        {
+          "text": "lead to",
+          "audio": "audio/m/lead-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "result in",
+          "audio": "audio/m/result-in.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "cause",
+          "audio": "audio/m/cause.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "bring about",
+          "audio": "audio/m/bring-about.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Poor sleep can lead to poor concentration.",
+          "audio": "audio/e/sonia/l-lead-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "If you don't sleep well, it causes trouble with concentration.",
+          "audio": "audio/e/ryan/l-lead-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "卷上 lead to，錄音常改說 cause。方向仍是原因在前。",
+      "cheer": ""
+    },
+    {
+      "id": "r-because",
+      "section": "reading",
+      "both": true,
+      "twin": "l-because",
+      "pos": "片語",
+      "zh": "因為（後接名詞）",
+      "members": [
+        {
+          "text": "because of",
+          "audio": "audio/m/because-of.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "due to",
+          "audio": "audio/m/due-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "owing to",
+          "audio": "audio/m/owing-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The flight was delayed because of fog.",
+          "audio": "audio/e/sonia/r-because-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The delay was due to thick fog over the airport.",
+          "audio": "audio/e/ryan/r-because-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "三個都接名詞。because 才接子句。thanks to 多半是好事。",
+      "cheer": ""
+    },
+    {
+      "id": "l-because",
+      "section": "listening",
+      "both": true,
+      "twin": "r-because",
+      "pos": "片語",
+      "zh": "因為（後接名詞）",
+      "members": [
+        {
+          "text": "because of",
+          "audio": "audio/m/because-of.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "due to",
+          "audio": "audio/m/due-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "owing to",
+          "audio": "audio/m/owing-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The museum is closed because of repairs.",
+          "audio": "audio/e/sonia/l-because-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "We're shut today owing to repair work.",
+          "audio": "audio/e/ryan/l-because-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "公告常用 owing to 或 due to，意思就是 because of。",
+      "cheer": ""
+    },
+    {
+      "id": "r-example",
+      "section": "reading",
+      "both": true,
+      "twin": "l-example",
+      "pos": "片語",
+      "zh": "例如、包含",
+      "members": [
+        {
+          "text": "such as",
+          "audio": "audio/m/such-as.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "for example",
+          "audio": "audio/m/for-example.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "including",
+          "audio": "audio/m/including.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "include",
+          "audio": "audio/m/include.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The course covers skills such as note-taking.",
+          "audio": "audio/e/sonia/r-example-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The skills covered include note-taking and summarising.",
+          "audio": "audio/e/ryan/r-example-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Several study skills are taught, for example note-taking.",
+          "audio": "audio/e/ryan/r-example-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "such as、including 接例子；include 是動詞，主詞是整體。",
+      "cheer": ""
+    },
+    {
+      "id": "l-example",
+      "section": "listening",
+      "both": true,
+      "twin": "r-example",
+      "pos": "片語",
+      "zh": "例如、包含",
+      "members": [
+        {
+          "text": "such as",
+          "audio": "audio/m/such-as.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "for example",
+          "audio": "audio/m/for-example.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "including",
+          "audio": "audio/m/including.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "include",
+          "audio": "audio/m/include.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Facilities include a café and a shop.",
+          "audio": "audio/e/sonia/l-example-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "There are a few facilities, such as a café and a small shop.",
+          "audio": "audio/e/ryan/l-example-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "The centre has several facilities, including a café and a shop.",
+          "audio": "audio/e/ryan/l-example-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "卷面寫 include，錄音改成 such as，舉的是同一批東西。",
+      "cheer": ""
+    },
+    {
+      "id": "r-important",
+      "section": "reading",
+      "both": true,
+      "twin": "l-important",
+      "pos": "形容詞",
+      "zh": "重要的",
+      "members": [
+        {
+          "text": "important",
+          "audio": "audio/m/important.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "significant",
+          "audio": "audio/m/significant.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "crucial",
+          "audio": "audio/m/crucial.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Why is sleep important for memory?",
+          "audio": "audio/e/sonia/r-important-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Sleep plays a significant role in forming memories.",
+          "audio": "audio/e/ryan/r-important-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Sleep is crucial to the formation of new memories.",
+          "audio": "audio/e/ryan/r-important-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "字對字。crucial 比 important 更強，仍是「很重要」。",
+      "cheer": ""
+    },
+    {
+      "id": "l-important",
+      "section": "listening",
+      "both": true,
+      "twin": "r-important",
+      "pos": "形容詞",
+      "zh": "重要的",
+      "members": [
+        {
+          "text": "important",
+          "audio": "audio/m/important.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "significant",
+          "audio": "audio/m/significant.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "crucial",
+          "audio": "audio/m/crucial.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "It is important to bring your passport.",
+          "audio": "audio/e/sonia/l-important-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "Please bring your passport. It's crucial that you have it.",
+          "audio": "audio/e/ryan/l-important-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "卷面 important，口語可能加重說 crucial，還是同一件事。",
+      "cheer": ""
+    },
+    {
+      "id": "r-show",
+      "section": "reading",
+      "both": true,
+      "twin": "l-show",
+      "pos": "動詞",
+      "zh": "顯示、表明",
+      "members": [
+        {
+          "text": "show",
+          "audio": "audio/m/show.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "indicate",
+          "audio": "audio/m/indicate.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "demonstrate",
+          "audio": "audio/m/demonstrate.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Studies show that walking improves mood.",
+          "audio": "audio/e/sonia/r-show-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The research indicates that a daily walk lifts mood.",
+          "audio": "audio/e/ryan/r-show-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The results demonstrate a link between walking and mood.",
+          "audio": "audio/e/ryan/r-show-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "動詞對動詞。suggest 較弱，是「暗示」，不放進這組。",
+      "cheer": ""
+    },
+    {
+      "id": "l-show",
+      "section": "listening",
+      "both": true,
+      "twin": "r-show",
+      "pos": "動詞",
+      "zh": "顯示、表明",
+      "members": [
+        {
+          "text": "show",
+          "audio": "audio/m/show.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "indicate",
+          "audio": "audio/m/indicate.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "demonstrate",
+          "audio": "audio/m/demonstrate.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The figures show a rise in visitors.",
+          "audio": "audio/e/sonia/l-show-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "These numbers indicate that more people are visiting.",
+          "audio": "audio/e/ryan/l-show-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "數字題裡 indicate 就是 show，不用想成「指示牌」。",
+      "cheer": ""
+    },
+    {
+      "id": "r-about",
+      "section": "reading",
+      "both": true,
+      "twin": "l-about",
+      "pos": "副詞",
+      "zh": "大約",
+      "members": [
+        {
+          "text": "approximately",
+          "audio": "audio/m/approximately.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "about",
+          "audio": "audio/m/about.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "around",
+          "audio": "audio/m/around.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "roughly",
+          "audio": "audio/m/roughly.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The town has approximately 20,000 residents.",
+          "audio": "audio/e/sonia/r-about-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Around 20,000 people live in the town.",
+          "audio": "audio/e/ryan/r-about-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The population is roughly 20,000.",
+          "audio": "audio/e/ryan/r-about-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "都在修飾數量，不是「關於」。about a problem 才是「關於」。",
+      "cheer": ""
+    },
+    {
+      "id": "l-about",
+      "section": "listening",
+      "both": true,
+      "twin": "r-about",
+      "pos": "副詞",
+      "zh": "大約",
+      "members": [
+        {
+          "text": "approximately",
+          "audio": "audio/m/approximately.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "about",
+          "audio": "audio/m/about.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "around",
+          "audio": "audio/m/around.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "roughly",
+          "audio": "audio/m/roughly.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The talk lasts approximately one hour.",
+          "audio": "audio/e/sonia/l-about-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "The talk takes about an hour.",
+          "audio": "audio/e/ryan/l-about-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "卷面寫 approximately，耳朵準備 about 或 around。",
+      "cheer": ""
+    },
+    {
+      "id": "r-require",
+      "section": "reading",
+      "both": true,
+      "twin": "l-require",
+      "pos": "動詞",
+      "zh": "需要",
+      "members": [
+        {
+          "text": "require",
+          "audio": "audio/m/require.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "need",
+          "audio": "audio/m/need.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The process requires very little water.",
+          "audio": "audio/e/sonia/r-require-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "This method needs only a small amount of water.",
+          "audio": "audio/e/ryan/r-require-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "動詞對動詞。demand 是「強行要求」，程度更重。",
+      "cheer": ""
+    },
+    {
+      "id": "l-require",
+      "section": "listening",
+      "both": true,
+      "twin": "r-require",
+      "pos": "動詞",
+      "zh": "需要",
+      "members": [
+        {
+          "text": "require",
+          "audio": "audio/m/require.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "need",
+          "audio": "audio/m/need.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Visitors require a ticket.",
+          "audio": "audio/e/sonia/l-require-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "You'll need a ticket to get in.",
+          "audio": "audio/e/ryan/l-require-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "卷面 require，錄音幾乎都說 need。",
+      "cheer": ""
+    },
+    {
+      "id": "r-provide",
+      "section": "reading",
+      "both": true,
+      "twin": "l-provide",
+      "pos": "動詞",
+      "zh": "提供",
+      "members": [
+        {
+          "text": "provide",
+          "audio": "audio/m/provide.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "supply",
+          "audio": "audio/m/supply.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "offer",
+          "audio": "audio/m/offer.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The charity provides meals for children.",
+          "audio": "audio/e/sonia/r-provide-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The organisation supplies meals to local children.",
+          "audio": "audio/e/ryan/r-provide-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The group offers a free lunch to every child nearby.",
+          "audio": "audio/e/ryan/r-provide-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "動詞對動詞。offer 多一點「願意給」，服務和餐食上常可換。",
+      "cheer": ""
+    },
+    {
+      "id": "l-provide",
+      "section": "listening",
+      "both": true,
+      "twin": "r-provide",
+      "pos": "動詞",
+      "zh": "提供",
+      "members": [
+        {
+          "text": "provide",
+          "audio": "audio/m/provide.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "supply",
+          "audio": "audio/m/supply.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "offer",
+          "audio": "audio/m/offer.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The hotel provides breakfast.",
+          "audio": "audio/e/sonia/l-provide-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "Breakfast is offered at no extra cost.",
+          "audio": "audio/e/ryan/l-provide-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "錄音說 offered，卷面可能印 provides。",
+      "cheer": ""
+    },
+    {
+      "id": "r-main",
+      "section": "reading",
+      "both": true,
+      "twin": "l-main",
+      "pos": "形容詞",
+      "zh": "主要的",
+      "members": [
+        {
+          "text": "main",
+          "audio": "audio/m/main.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "primary",
+          "audio": "audio/m/primary.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "principal",
+          "audio": "audio/m/principal.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "What is the main cause of the decline?",
+          "audio": "audio/e/sonia/r-main-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The primary reason for the fall is overfishing.",
+          "audio": "audio/e/ryan/r-main-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Overfishing is the principal cause.",
+          "audio": "audio/e/ryan/r-main-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "principal 是「主要的」。principle 是「原則」，差一個字母。",
+      "cheer": ""
+    },
+    {
+      "id": "l-main",
+      "section": "listening",
+      "both": true,
+      "twin": "r-main",
+      "pos": "形容詞",
+      "zh": "主要的",
+      "members": [
+        {
+          "text": "main",
+          "audio": "audio/m/main.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "primary",
+          "audio": "audio/m/primary.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "principal",
+          "audio": "audio/m/principal.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Which entrance is the main one?",
+          "audio": "audio/e/sonia/l-main-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "The primary entrance is for visitors. Staff use the side door.",
+          "audio": "audio/e/ryan/l-main-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "入口、原因、目的，main 和 primary 常互換。",
+      "cheer": ""
+    },
+    {
+      "id": "r-method",
+      "section": "reading",
+      "both": true,
+      "twin": "l-method",
+      "pos": "名詞",
+      "zh": "方法",
+      "members": [
+        {
+          "text": "method",
+          "audio": "audio/m/method.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "approach",
+          "audio": "audio/m/approach.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "way",
+          "audio": "audio/m/way.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Describe one method of storing rainwater.",
+          "audio": "audio/e/sonia/r-method-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "One approach is to keep rainwater in underground tanks.",
+          "audio": "audio/e/ryan/r-method-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "名詞對名詞。way 最口語，approach 較寬，method 較具體。",
+      "cheer": ""
+    },
+    {
+      "id": "l-method",
+      "section": "listening",
+      "both": true,
+      "twin": "r-method",
+      "pos": "名詞",
+      "zh": "方法",
+      "members": [
+        {
+          "text": "method",
+          "audio": "audio/m/method.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "approach",
+          "audio": "audio/m/approach.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "way",
+          "audio": "audio/m/way.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "What is the best way to register?",
+          "audio": "audio/e/sonia/l-method-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "The easiest method is to register online.",
+          "audio": "audio/e/ryan/l-method-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "卷面 way，錄音 method，問的是同一件事。",
+      "cheer": ""
+    },
+    {
+      "id": "r-affect",
+      "section": "reading",
+      "both": true,
+      "twin": "l-affect",
+      "pos": "動詞",
+      "zh": "影響",
+      "members": [
+        {
+          "text": "affect",
+          "audio": "audio/m/affect.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "influence",
+          "audio": "audio/m/influence.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "have an effect on",
+          "audio": "audio/m/have-an-effect-on.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "How does noise affect sleep?",
+          "audio": "audio/e/sonia/r-affect-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Night-time noise has a strong effect on sleep quality.",
+          "audio": "audio/e/ryan/r-affect-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Traffic noise can influence how well people sleep.",
+          "audio": "audio/e/ryan/r-affect-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "affect 是動詞。effect 是名詞，所以要說 have an effect on。",
+      "cheer": "這個詞性陷阱，看一次就會留住。"
+    },
+    {
+      "id": "l-affect",
+      "section": "listening",
+      "both": true,
+      "twin": "r-affect",
+      "pos": "動詞",
+      "zh": "影響",
+      "members": [
+        {
+          "text": "affect",
+          "audio": "audio/m/affect.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "influence",
+          "audio": "audio/m/influence.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "have an effect on",
+          "audio": "audio/m/have-an-effect-on.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "How will the building work affect residents?",
+          "audio": "audio/e/sonia/l-affect-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "The construction will have an effect on people living nearby.",
+          "audio": "audio/e/ryan/l-affect-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "卷面一個動詞，錄音拆成 have an effect on。",
+      "cheer": ""
+    },
+    {
+      "id": "r-occur",
+      "section": "reading",
+      "both": true,
+      "twin": "l-occur",
+      "pos": "動詞",
+      "zh": "發生、舉行",
+      "members": [
+        {
+          "text": "occur",
+          "audio": "audio/m/occur.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "happen",
+          "audio": "audio/m/happen.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "take place",
+          "audio": "audio/m/take-place.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Where do most earthquakes occur?",
+          "audio": "audio/e/sonia/r-occur-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Most earthquakes take place along the edges of plates.",
+          "audio": "audio/e/ryan/r-occur-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "三者都可指事件發生。take place 也常用在已安排的活動。",
+      "cheer": ""
+    },
+    {
+      "id": "l-occur",
+      "section": "listening",
+      "both": true,
+      "twin": "r-occur",
+      "pos": "動詞",
+      "zh": "發生、舉行",
+      "members": [
+        {
+          "text": "occur",
+          "audio": "audio/m/occur.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "happen",
+          "audio": "audio/m/happen.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "take place",
+          "audio": "audio/m/take-place.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The festival will take place in June.",
+          "audio": "audio/e/sonia/l-occur-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "The festival happens every June in the old town.",
+          "audio": "audio/e/ryan/l-occur-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "卷面 take place，錄音常說 happens。",
+      "cheer": ""
+    },
+    {
+      "id": "r-research",
+      "section": "reading",
+      "both": true,
+      "twin": "l-research",
+      "pos": "名詞",
+      "zh": "研究",
+      "members": [
+        {
+          "text": "research",
+          "audio": "audio/m/research.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "studies",
+          "audio": "audio/m/studies.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "investigations",
+          "audio": "audio/m/investigations.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Recent research links air quality with health.",
+          "audio": "audio/e/sonia/r-research-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Several studies have linked dirty air with illness.",
+          "audio": "audio/e/ryan/r-research-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Later investigations found the same link between dirty air and illness.",
+          "audio": "audio/e/ryan/r-research-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "research 不可數，不加 s。studies 是可數複數。",
+      "cheer": "不加 s 這件事，你記得住。"
+    },
+    {
+      "id": "l-research",
+      "section": "listening",
+      "both": true,
+      "twin": "r-research",
+      "pos": "名詞",
+      "zh": "研究",
+      "members": [
+        {
+          "text": "research",
+          "audio": "audio/m/research.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "studies",
+          "audio": "audio/m/studies.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "investigations",
+          "audio": "audio/m/investigations.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The research was carried out in 2019.",
+          "audio": "audio/e/sonia/l-research-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "We carried out the studies in 2019.",
+          "audio": "audio/e/ryan/l-research-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "同一份調查，卷面 research，錄音 studies。",
+      "cheer": ""
+    },
+    {
+      "id": "r-similar",
+      "section": "reading",
+      "both": true,
+      "twin": "l-similar",
+      "pos": "形容詞",
+      "zh": "與…相似",
+      "members": [
+        {
+          "text": "similar to",
+          "audio": "audio/m/similar-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "like",
+          "audio": "audio/m/like.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "comparable to",
+          "audio": "audio/m/comparable-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The new material is similar to natural rubber.",
+          "audio": "audio/e/sonia/r-similar-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The new material is like rubber, but it is stronger.",
+          "audio": "audio/e/ryan/r-similar-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "都要接對象：similar to、like、comparable to。alike 不能這樣接。",
+      "cheer": ""
+    },
+    {
+      "id": "l-similar",
+      "section": "listening",
+      "both": true,
+      "twin": "r-similar",
+      "pos": "形容詞",
+      "zh": "與…相似",
+      "members": [
+        {
+          "text": "similar to",
+          "audio": "audio/m/similar-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "like",
+          "audio": "audio/m/like.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "comparable to",
+          "audio": "audio/m/comparable-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The second flat is similar to the first.",
+          "audio": "audio/e/sonia/l-similar-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "The second flat is very like the first, only a little smaller.",
+          "audio": "audio/e/ryan/l-similar-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "It's comparable to the first flat.",
+          "audio": "audio/e/ryan/l-similar-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "英式口語會說 very like，意思就是 similar to。",
+      "cheer": ""
+    },
+    {
+      "id": "r-reduce",
+      "section": "reading",
+      "both": true,
+      "twin": "l-reduce",
+      "pos": "動詞",
+      "zh": "降低、減少",
+      "members": [
+        {
+          "text": "reduce",
+          "audio": "audio/m/reduce.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "lower",
+          "audio": "audio/m/lower.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "cut",
+          "audio": "audio/m/cut.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The scheme aims to reduce plastic waste.",
+          "audio": "audio/e/sonia/r-reduce-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The scheme is designed to cut the amount of plastic thrown away.",
+          "audio": "audio/e/ryan/r-reduce-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "都是讓數量變少，後面通常有受詞。",
+      "cheer": ""
+    },
+    {
+      "id": "l-reduce",
+      "section": "listening",
+      "both": true,
+      "twin": "r-reduce",
+      "pos": "動詞",
+      "zh": "降低、減少",
+      "members": [
+        {
+          "text": "reduce",
+          "audio": "audio/m/reduce.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "lower",
+          "audio": "audio/m/lower.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "cut",
+          "audio": "audio/m/cut.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The club will reduce its fees.",
+          "audio": "audio/e/sonia/l-reduce-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "We're going to lower the fees next term.",
+          "audio": "audio/e/ryan/l-reduce-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "費用、音量、數量，lower 就是 reduce。",
+      "cheer": ""
+    },
+    {
+      "id": "r-currently",
+      "section": "reading",
+      "both": true,
+      "twin": "l-currently",
+      "pos": "副詞",
+      "zh": "目前",
+      "members": [
+        {
+          "text": "currently",
+          "audio": "audio/m/currently.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "at present",
+          "audio": "audio/m/at-present.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "at the moment",
+          "audio": "audio/m/at-the-moment.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The library is currently closed.",
+          "audio": "audio/e/sonia/r-currently-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The library is closed at present while the roof is being repaired.",
+          "audio": "audio/e/ryan/r-currently-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "都是「現在」。nowadays 是「如今這年代」，時間比較長。",
+      "cheer": "這句你聽力已經聽得懂。"
+    },
+    {
+      "id": "l-currently",
+      "section": "listening",
+      "both": true,
+      "twin": "r-currently",
+      "pos": "副詞",
+      "zh": "目前",
+      "members": [
+        {
+          "text": "currently",
+          "audio": "audio/m/currently.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "at present",
+          "audio": "audio/m/at-present.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "at the moment",
+          "audio": "audio/m/at-the-moment.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "All the rooms are currently full.",
+          "audio": "audio/e/sonia/l-currently-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "I'm afraid we're fully booked at the moment.",
+          "audio": "audio/e/ryan/l-currently-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "櫃檯最常說 at the moment。卷面印 currently。",
+      "cheer": ""
+    },
+    {
+      "id": "r-although",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "連接詞",
+      "zh": "雖然（接子句）",
+      "members": [
+        {
+          "text": "although",
+          "audio": "audio/m/although.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "though",
+          "audio": "audio/m/though.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "even though",
+          "audio": "audio/m/even-though.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Although the bridge was expensive, it saved time.",
+          "audio": "audio/e/sonia/r-although-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The bridge cost a great deal, though it saved an hour a day.",
+          "audio": "audio/e/ryan/r-although-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Even though the bridge was costly, journeys became shorter.",
+          "audio": "audio/e/ryan/r-although-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "三個都接完整子句。接名詞要用 despite，不能用 although。",
+      "cheer": "這組文法一穩，是非題少掉一個陷阱。"
+    },
+    {
+      "id": "r-despite",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "介系詞",
+      "zh": "儘管（接名詞）",
+      "members": [
+        {
+          "text": "despite",
+          "audio": "audio/m/despite.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "in spite of",
+          "audio": "audio/m/in-spite-of.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Despite the rain, the match continued.",
+          "audio": "audio/e/sonia/r-despite-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The match went on in spite of the heavy rain.",
+          "audio": "audio/e/ryan/r-despite-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "後面直接接名詞或動名詞。沒有 despite of 這個說法。",
+      "cheer": ""
+    },
+    {
+      "id": "r-however",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "副詞",
+      "zh": "然而",
+      "members": [
+        {
+          "text": "however",
+          "audio": "audio/m/however.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "nevertheless",
+          "audio": "audio/m/nevertheless.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "nonetheless",
+          "audio": "audio/m/nonetheless.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The plan was risky. However, the council approved it.",
+          "audio": "audio/e/sonia/r-however-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The plan was risky. Nevertheless, the council supported it.",
+          "audio": "audio/e/ryan/r-however-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The plan was risky. Nonetheless, it went ahead.",
+          "audio": "audio/e/ryan/r-however-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "都是轉折副詞，通常另起一句。however 不等於 but 的位置。",
+      "cheer": ""
+    },
+    {
+      "id": "r-therefore",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "副詞",
+      "zh": "因此",
+      "members": [
+        {
+          "text": "therefore",
+          "audio": "audio/m/therefore.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "consequently",
+          "audio": "audio/m/consequently.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "thus",
+          "audio": "audio/m/thus.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Demand grew, and therefore prices rose.",
+          "audio": "audio/e/sonia/r-therefore-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Demand grew. Consequently, prices rose.",
+          "audio": "audio/e/ryan/r-therefore-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Demand grew and thus prices rose.",
+          "audio": "audio/e/ryan/r-therefore-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "都表結果。therefore 是副詞，不要把它當成 because。",
+      "cheer": ""
+    },
+    {
+      "id": "r-addition",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "副詞",
+      "zh": "此外",
+      "members": [
+        {
+          "text": "in addition",
+          "audio": "audio/m/in-addition.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "furthermore",
+          "audio": "audio/m/furthermore.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "moreover",
+          "audio": "audio/m/moreover.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Rents are low. In addition, the streets are safe.",
+          "audio": "audio/e/sonia/r-addition-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Rents are low. Furthermore, the crime rate is low.",
+          "audio": "audio/e/ryan/r-addition-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Rents are low. Moreover, the streets are safe.",
+          "audio": "audio/e/ryan/r-addition-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "這三個用來另起一個補充。in addition to 才接名詞。",
+      "cheer": ""
+    },
+    {
+      "id": "r-purpose",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "片語",
+      "zh": "為了（接動詞）",
+      "members": [
+        {
+          "text": "in order to",
+          "audio": "audio/m/in-order-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "so as to",
+          "audio": "audio/m/so-as-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Trees were planted in order to cut noise.",
+          "audio": "audio/e/sonia/r-purpose-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Trees were planted so as to reduce noise from the road.",
+          "audio": "audio/e/ryan/r-purpose-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "後面接原形動詞。目的若是名詞，用 for，不用 in order to。",
+      "cheer": ""
+    },
+    {
+      "id": "r-consist",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "由…組成",
+      "members": [
+        {
+          "text": "consist of",
+          "audio": "audio/m/consist-of.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "be made up of",
+          "audio": "audio/m/be-made-up-of.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "be composed of",
+          "audio": "audio/m/be-composed-of.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The committee consists of twelve members.",
+          "audio": "audio/e/sonia/r-consist-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The committee is made up of twelve members.",
+          "audio": "audio/e/ryan/r-consist-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The group is composed of twelve people.",
+          "audio": "audio/e/ryan/r-consist-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "consist of 沒有被動，不說 is consisted of。",
+      "cheer": ""
+    },
+    {
+      "id": "r-number",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "片語",
+      "zh": "許多（可數）",
+      "members": [
+        {
+          "text": "a large number of",
+          "audio": "audio/m/a-large-number-of.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "numerous",
+          "audio": "audio/m/numerous.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "A large number of species are at risk.",
+          "audio": "audio/e/sonia/r-number-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Numerous species are under threat.",
+          "audio": "audio/e/ryan/r-number-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "接可數複數，動詞用複數。the number of 則接單數動詞。",
+      "cheer": ""
+    },
+    {
+      "id": "r-amount",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "片語",
+      "zh": "大量（不可數）",
+      "members": [
+        {
+          "text": "a great deal of",
+          "audio": "audio/m/a-great-deal-of.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "a large amount of",
+          "audio": "audio/m/a-large-amount-of.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The project needs a great deal of money.",
+          "audio": "audio/e/sonia/r-amount-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "A large amount of funding is required.",
+          "audio": "audio/e/ryan/r-amount-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "接不可數名詞。可數的「很多」要用 a large number of。",
+      "cheer": ""
+    },
+    {
+      "id": "r-few",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "限定詞",
+      "zh": "很少（可數，偏少）",
+      "members": [
+        {
+          "text": "few",
+          "audio": "audio/m/few.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "not many",
+          "audio": "audio/m/not-many.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Few residents supported the plan.",
+          "audio": "audio/e/sonia/r-few-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Not many local people were in favour of the plan.",
+          "audio": "audio/e/ryan/r-few-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "few 是「少到幾乎沒有」，語氣偏負。a few 是「有一些」，不要混進來。",
+      "cheer": ""
+    },
+    {
+      "id": "r-little",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "限定詞",
+      "zh": "很少（不可數）",
+      "members": [
+        {
+          "text": "little",
+          "audio": "audio/m/little.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "not much",
+          "audio": "audio/m/not-much.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "There is little evidence for this claim.",
+          "audio": "audio/e/sonia/r-little-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "There is not much evidence to support this view.",
+          "audio": "audio/e/ryan/r-little-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "little 接不可數，意思是「幾乎沒有」，不是 small。few 才接可數。",
+      "cheer": ""
+    },
+    {
+      "id": "r-sufficient",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "形容詞",
+      "zh": "足夠的",
+      "members": [
+        {
+          "text": "sufficient",
+          "audio": "audio/m/sufficient.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "enough",
+          "audio": "audio/m/enough.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "adequate",
+          "audio": "audio/m/adequate.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Students do not get sufficient sleep.",
+          "audio": "audio/e/sonia/r-sufficient-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Many students do not get enough sleep.",
+          "audio": "audio/e/ryan/r-sufficient-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Students often do not get adequate sleep in term time.",
+          "audio": "audio/e/ryan/r-sufficient-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "enough 可放名詞前。adequate 是「還過得去」，程度稍弱。",
+      "cheer": ""
+    },
+    {
+      "id": "r-suggest",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "建議、提出",
+      "members": [
+        {
+          "text": "suggest",
+          "audio": "audio/m/suggest.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "propose",
+          "audio": "audio/m/propose.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "put forward",
+          "audio": "audio/m/put-forward.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The writer suggests a new tax on plastic.",
+          "audio": "audio/e/sonia/r-suggest-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The report proposes a charge on plastic bags.",
+          "audio": "audio/e/ryan/r-suggest-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "She puts forward the idea of a plastic tax.",
+          "audio": "audio/e/ryan/r-suggest-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "suggest 接 V-ing 或 that 子句，不接 to V。put forward 是片語動詞。",
+      "cheer": ""
+    },
+    {
+      "id": "r-regard",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "把…視為",
+      "members": [
+        {
+          "text": "regard as",
+          "audio": "audio/m/regard-as.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "consider",
+          "audio": "audio/m/consider.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "view as",
+          "audio": "audio/m/view-as.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Many people regard the bridge as a symbol of the city.",
+          "audio": "audio/e/sonia/r-regard-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Many people consider the bridge a symbol of the city.",
+          "audio": "audio/e/ryan/r-regard-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Residents view the bridge as a symbol of their city.",
+          "audio": "audio/e/ryan/r-regard-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "regard 和 view 要加 as。consider 後面可以不加 as。",
+      "cheer": ""
+    },
+    {
+      "id": "r-restrict",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "限制",
+      "members": [
+        {
+          "text": "restrict",
+          "audio": "audio/m/restrict.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "limit",
+          "audio": "audio/m/limit.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The law restricts water use in summer.",
+          "audio": "audio/e/sonia/r-restrict-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The law limits how much water each household may use.",
+          "audio": "audio/e/ryan/r-restrict-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "動詞對動詞，都是「設上限」。limit 也常當名詞。",
+      "cheer": ""
+    },
+    {
+      "id": "r-scarce",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "形容詞",
+      "zh": "稀少、難以取得",
+      "members": [
+        {
+          "text": "scarce",
+          "audio": "audio/m/scarce.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "in short supply",
+          "audio": "audio/m/in-short-supply.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "hard to find",
+          "audio": "audio/m/hard-to-find.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Fresh water is scarce in the region.",
+          "audio": "audio/e/sonia/r-scarce-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Clean water is in short supply across the region.",
+          "audio": "audio/e/ryan/r-scarce-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "In this region, clean water is hard to find.",
+          "audio": "audio/e/ryan/r-scarce-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "形容詞換成片語，都是「不夠、難取得」。rare 偏「不常見」，不一定是短缺。",
+      "cheer": ""
+    },
+    {
+      "id": "r-abundant",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "形容詞",
+      "zh": "豐富、很多",
+      "members": [
+        {
+          "text": "abundant",
+          "audio": "audio/m/abundant.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "plentiful",
+          "audio": "audio/m/plentiful.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Fish were once abundant in the lake.",
+          "audio": "audio/e/sonia/r-abundant-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Fish were once plentiful in the lake.",
+          "audio": "audio/e/ryan/r-abundant-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "都是「數量多」。不要看成 abandoned（被放棄的）。",
+      "cheer": "字形很像，意思完全不同。你分得開。"
+    },
+    {
+      "id": "r-entirely",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "副詞",
+      "zh": "完全地",
+      "members": [
+        {
+          "text": "entirely",
+          "audio": "audio/m/entirely.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "completely",
+          "audio": "audio/m/completely.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "wholly",
+          "audio": "audio/m/wholly.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "The island is entirely dependent on tourism.",
+          "audio": "audio/e/sonia/r-entirely-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The island depends wholly on visitors.",
+          "audio": "audio/e/ryan/r-entirely-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The island is completely dependent on tourism.",
+          "audio": "audio/e/ryan/r-entirely-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "副詞對副詞，只加強程度，不改變「依賴」這件事。",
+      "cheer": ""
+    },
+    {
+      "id": "r-prior",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "片語",
+      "zh": "在…之前",
+      "members": [
+        {
+          "text": "prior to",
+          "audio": "audio/m/prior-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "before",
+          "audio": "audio/m/before.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Prior to the reform, most children worked on farms.",
+          "audio": "audio/e/sonia/r-prior-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Before the reform, farm work was common among children.",
+          "audio": "audio/e/ryan/r-prior-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "prior to 較書面，後面接名詞或動名詞。before 還能接子句。",
+      "cheer": ""
+    },
+    {
+      "id": "r-drawback",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "名詞",
+      "zh": "缺點",
+      "members": [
+        {
+          "text": "drawback",
+          "audio": "audio/m/drawback.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "disadvantage",
+          "audio": "audio/m/disadvantage.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "One drawback of the plan is its cost.",
+          "audio": "audio/e/sonia/r-drawback-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "The main disadvantage of the plan is the high cost.",
+          "audio": "audio/e/ryan/r-drawback-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "名詞對名詞。形容詞 disadvantageous 很少在文章裡這樣換。",
+      "cheer": ""
+    },
+    {
+      "id": "r-contribute",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "促成（一部分原因）",
+      "members": [
+        {
+          "text": "contribute to",
+          "audio": "audio/m/contribute-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "play a part in",
+          "audio": "audio/m/play-a-part-in.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Diet contributes to heart disease.",
+          "audio": "audio/e/sonia/r-contribute-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Diet plays a part in the development of heart disease.",
+          "audio": "audio/e/ryan/r-contribute-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "都是「有一份貢獻」，不是唯一原因。lead to 的語氣更直接。",
+      "cheer": ""
+    },
+    {
+      "id": "r-prevent",
+      "section": "reading",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "防止",
+      "members": [
+        {
+          "text": "prevent",
+          "audio": "audio/m/prevent.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "stop",
+          "audio": "audio/m/stop.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "題目",
+          "text": "Washing hands can prevent the spread of infection.",
+          "audio": "audio/e/sonia/r-prevent-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "文章",
+          "text": "Washing hands can stop infection from spreading.",
+          "audio": "audio/e/ryan/r-prevent-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "prevent 和 stop 都可接 from + V-ing。prevent to do 是錯的。",
+      "cheer": ""
+    },
+    {
+      "id": "l-have-to",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "必須",
+      "members": [
+        {
+          "text": "have to",
+          "audio": "audio/m/have-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "must",
+          "audio": "audio/m/must.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "need to",
+          "audio": "audio/m/need-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Students must hand in the form by Friday.",
+          "audio": "audio/e/sonia/l-have-to-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "You have to hand the form in by Friday.",
+          "audio": "audio/e/ryan/l-have-to-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "You'll need to hand it in by Friday.",
+          "audio": "audio/e/ryan/l-have-to-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "肯定句裡三者都是「得做」。mustn't 是禁止，don't have to 是不必。",
+      "cheer": "這句錄音不會難倒你。"
+    },
+    {
+      "id": "l-able",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "能夠",
+      "members": [
+        {
+          "text": "can",
+          "audio": "audio/m/can.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "be able to",
+          "audio": "audio/m/be-able-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Participants can borrow a bicycle.",
+          "audio": "audio/e/sonia/l-able-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "You'll be able to borrow a bike for the day.",
+          "audio": "audio/e/ryan/l-able-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "現在或未來常可換。過去某一次真的做成，用 was able to。",
+      "cheer": ""
+    },
+    {
+      "id": "l-a-lot",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "片語",
+      "zh": "很多",
+      "members": [
+        {
+          "text": "a lot of",
+          "audio": "audio/m/a-lot-of.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "plenty of",
+          "audio": "audio/m/plenty-of.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "lots of",
+          "audio": "audio/m/lots-of.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "There is a lot of parking near the hall.",
+          "audio": "audio/e/sonia/l-a-lot-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "There's plenty of parking behind the hall.",
+          "audio": "audio/e/ryan/l-a-lot-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "There are lots of parking spaces behind the hall.",
+          "audio": "audio/e/ryan/l-a-lot-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "肯定句常用這三個。much 多出現在否定句和疑問句。",
+      "cheer": ""
+    },
+    {
+      "id": "l-book",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "預訂",
+      "members": [
+        {
+          "text": "book",
+          "audio": "audio/m/book.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "reserve",
+          "audio": "audio/m/reserve.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Please book a place before Monday.",
+          "audio": "audio/e/sonia/l-book-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "You'll need to reserve your place by Monday.",
+          "audio": "audio/e/ryan/l-book-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "這裡的 book 是動詞「預訂」，不是「書」。",
+      "cheer": "訂位就這兩個字。"
+    },
+    {
+      "id": "l-next-to",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "介系詞",
+      "zh": "在…旁邊",
+      "members": [
+        {
+          "text": "next to",
+          "audio": "audio/m/next-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "beside",
+          "audio": "audio/m/beside.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "by",
+          "audio": "audio/m/by.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The café is next to the library.",
+          "audio": "audio/e/sonia/l-next-to-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "The café is right beside the library.",
+          "audio": "audio/e/ryan/l-next-to-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "You'll see the café by the library door.",
+          "audio": "audio/e/ryan/l-next-to-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "三個都是位置。by Friday 則是「在星期五之前」，要看後面是不是地點。",
+      "cheer": ""
+    },
+    {
+      "id": "l-opposite",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "介系詞",
+      "zh": "在…對面",
+      "members": [
+        {
+          "text": "opposite",
+          "audio": "audio/m/opposite.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "facing",
+          "audio": "audio/m/facing.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The station is opposite the park.",
+          "audio": "audio/e/sonia/l-opposite-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "You'll see the station facing the park, across the road.",
+          "audio": "audio/e/ryan/l-opposite-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "是正對面，不是旁邊。next to 和 opposite 要先分開。",
+      "cheer": ""
+    },
+    {
+      "id": "l-contact",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "聯絡",
+      "members": [
+        {
+          "text": "contact",
+          "audio": "audio/m/contact.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "get in touch with",
+          "audio": "audio/m/get-in-touch-with.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Contact the office if you are late.",
+          "audio": "audio/e/sonia/l-contact-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "If you're running late, get in touch with the office.",
+          "audio": "audio/e/ryan/l-contact-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "contact 直接加人，不加 with。get in touch 才要 with。",
+      "cheer": ""
+    },
+    {
+      "id": "l-ensure",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "確保",
+      "members": [
+        {
+          "text": "ensure",
+          "audio": "audio/m/ensure.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "make sure",
+          "audio": "audio/m/make-sure.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Please ensure that the door is locked.",
+          "audio": "audio/e/sonia/l-ensure-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "Please make sure you lock the door when you leave.",
+          "audio": "audio/e/ryan/l-ensure-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "卷面偏 ensure，錄音偏 make sure。後面都是一件要確認的事。",
+      "cheer": ""
+    },
+    {
+      "id": "l-children",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "名詞",
+      "zh": "小孩",
+      "members": [
+        {
+          "text": "children",
+          "audio": "audio/m/children.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "kids",
+          "audio": "audio/m/kids.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The class is for children under eight.",
+          "audio": "audio/e/sonia/l-children-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "It's for kids under eight.",
+          "audio": "audio/e/ryan/l-children-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "kids 是口語。卷面寫 children 時，錄音常說 kids，指同一群人。",
+      "cheer": ""
+    },
+    {
+      "id": "l-bicycle",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "名詞",
+      "zh": "腳踏車",
+      "members": [
+        {
+          "text": "bicycle",
+          "audio": "audio/m/bicycle.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "bike",
+          "audio": "audio/m/bike.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "cycle",
+          "audio": "audio/m/cycle.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "You may leave your bicycle by the gate.",
+          "audio": "audio/e/sonia/l-bicycle-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "You can leave your bike just by the gate.",
+          "audio": "audio/e/ryan/l-bicycle-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "There's space for about twenty cycles outside.",
+          "audio": "audio/e/ryan/l-bicycle-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "英式口語常說 bike 或 cycle。一併聽單複數。",
+      "cheer": "這組在表格題很常見，你抓得到。"
+    },
+    {
+      "id": "l-photo",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "名詞",
+      "zh": "照片",
+      "members": [
+        {
+          "text": "photograph",
+          "audio": "audio/m/photograph.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "photo",
+          "audio": "audio/m/photo.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Visitors must not take photographs inside.",
+          "audio": "audio/e/sonia/l-photo-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "Please don't take photos once you're inside.",
+          "audio": "audio/e/ryan/l-photo-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "photograph 和 photo 都是照片。picture 有時是圖畫，所以不放進這組。",
+      "cheer": ""
+    },
+    {
+      "id": "l-per-week",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "片語",
+      "zh": "每週",
+      "members": [
+        {
+          "text": "per week",
+          "audio": "audio/m/per-week.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "a week",
+          "audio": "audio/m/a-week.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The rent is £90 per week.",
+          "audio": "audio/e/sonia/l-per-week-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "The rent is ninety pounds a week.",
+          "audio": "audio/e/ryan/l-per-week-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "卷面寫 per week，錄音說 a week。數字和單位要一起聽。",
+      "cheer": ""
+    },
+    {
+      "id": "l-free",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "形容詞",
+      "zh": "免費",
+      "members": [
+        {
+          "text": "free of charge",
+          "audio": "audio/m/free-of-charge.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "free",
+          "audio": "audio/m/free.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "at no cost",
+          "audio": "audio/m/at-no-cost.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Entry is free of charge for students.",
+          "audio": "audio/e/sonia/l-free-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "Students can come in free.",
+          "audio": "audio/e/ryan/l-free-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "Students get in at no cost.",
+          "audio": "audio/e/ryan/l-free-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "free of charge 才確定是免費。單獨的 free 也可能是「有空」。",
+      "cheer": ""
+    },
+    {
+      "id": "l-near",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "介系詞",
+      "zh": "靠近",
+      "members": [
+        {
+          "text": "near",
+          "audio": "audio/m/near.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "close to",
+          "audio": "audio/m/close-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "not far from",
+          "audio": "audio/m/not-far-from.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The hostel is near the station.",
+          "audio": "audio/e/sonia/l-near-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "The hostel is very close to the station.",
+          "audio": "audio/e/ryan/l-near-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "It's not far from the railway station.",
+          "audio": "audio/e/ryan/l-near-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "near 直接接名詞。close 要加 to。nearby 不能再接一個地方。",
+      "cheer": ""
+    },
+    {
+      "id": "l-help",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "幫助",
+      "members": [
+        {
+          "text": "help",
+          "audio": "audio/m/help.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "assist",
+          "audio": "audio/m/assist.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Staff will assist you with your bags.",
+          "audio": "audio/e/sonia/l-help-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "Our staff will help you with your luggage.",
+          "audio": "audio/e/ryan/l-help-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "卷面用較正式的 assist，錄音用 help。luggage 是英式「行李」。",
+      "cheer": ""
+    },
+    {
+      "id": "l-arrive",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "抵達",
+      "members": [
+        {
+          "text": "arrive at",
+          "audio": "audio/m/arrive-at.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "get to",
+          "audio": "audio/m/get-to.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "reach",
+          "audio": "audio/m/reach.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Please arrive at the dock by 8:15.",
+          "audio": "audio/e/sonia/l-arrive-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "Please get to the dock by quarter past eight.",
+          "audio": "audio/e/ryan/l-arrive-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "You should reach the dock by quarter past eight.",
+          "audio": "audio/e/ryan/l-arrive-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "小地方用 arrive at，城市用 arrive in。get to 和 reach 直接接地點。",
+      "cheer": "八點十五，你聽得懂。"
+    },
+    {
+      "id": "l-depart",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "離開、出發",
+      "members": [
+        {
+          "text": "depart",
+          "audio": "audio/m/depart.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "leave",
+          "audio": "audio/m/leave.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "set off",
+          "audio": "audio/m/set-off.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The coach will depart at 9 a.m.",
+          "audio": "audio/e/sonia/l-depart-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "The coach leaves at nine.",
+          "audio": "audio/e/ryan/l-depart-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "We'll set off at nine in the morning.",
+          "audio": "audio/e/ryan/l-depart-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "depart 多在卷面。set off 是動身，後面用 from 或 for。",
+      "cheer": ""
+    },
+    {
+      "id": "l-collect",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "領取",
+      "members": [
+        {
+          "text": "collect",
+          "audio": "audio/m/collect.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "pick up",
+          "audio": "audio/m/pick-up.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Where do students collect their cards?",
+          "audio": "audio/e/sonia/l-collect-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "You can pick the cards up from reception.",
+          "audio": "audio/e/ryan/l-collect-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "pick up 的代名詞放中間：pick them up，不說 pick up them。",
+      "cheer": ""
+    },
+    {
+      "id": "l-immediately",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "副詞",
+      "zh": "立刻",
+      "members": [
+        {
+          "text": "immediately",
+          "audio": "audio/m/immediately.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "straight away",
+          "audio": "audio/m/straight-away.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "at once",
+          "audio": "audio/m/at-once.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Please report any damage immediately.",
+          "audio": "audio/e/sonia/l-immediately-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "If something is damaged, tell us straight away.",
+          "audio": "audio/e/ryan/l-immediately-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "Tell us at once if anything is damaged.",
+          "audio": "audio/e/ryan/l-immediately-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "straight away 是英式口語。卷面較常印 immediately。",
+      "cheer": ""
+    },
+    {
+      "id": "l-advance",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "片語",
+      "zh": "事先",
+      "members": [
+        {
+          "text": "in advance",
+          "audio": "audio/m/in-advance.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "beforehand",
+          "audio": "audio/m/beforehand.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "ahead of time",
+          "audio": "audio/m/ahead-of-time.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Tickets must be bought in advance.",
+          "audio": "audio/e/sonia/l-advance-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "You need to buy your tickets beforehand.",
+          "audio": "audio/e/ryan/l-advance-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "Please buy tickets ahead of time. We don't sell them on the day.",
+          "audio": "audio/e/ryan/l-advance-2.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "三個都是「先做，而不是當天」。in advance of 後面才接名詞。",
+      "cheer": ""
+    },
+    {
+      "id": "l-cancel",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "動詞",
+      "zh": "取消",
+      "members": [
+        {
+          "text": "cancel",
+          "audio": "audio/m/cancel.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "call off",
+          "audio": "audio/m/call-off.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "The trip will be cancelled if it rains.",
+          "audio": "audio/e/sonia/l-cancel-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "If it rains, we'll call the trip off.",
+          "audio": "audio/e/ryan/l-cancel-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "英式過去式、過去分詞是 cancelled。call it off，代名詞放中間。",
+      "cheer": ""
+    },
+    {
+      "id": "l-straight",
+      "section": "listening",
+      "both": false,
+      "twin": "",
+      "pos": "片語",
+      "zh": "直走",
+      "members": [
+        {
+          "text": "go straight on",
+          "audio": "audio/m/go-straight-on.mp3",
+          "voice": "en-GB-RyanNeural"
+        },
+        {
+          "text": "carry straight on",
+          "audio": "audio/m/carry-straight-on.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "examples": [
+        {
+          "label": "卷面",
+          "text": "Go straight on past the church.",
+          "audio": "audio/e/sonia/l-straight-0.mp3",
+          "voice": "en-GB-SoniaNeural"
+        },
+        {
+          "label": "錄音",
+          "text": "Carry straight on past the church. The hall is on your left.",
+          "audio": "audio/e/ryan/l-straight-1.mp3",
+          "voice": "en-GB-RyanNeural"
+        }
+      ],
+      "swap": "straight on 是英式「直走」。左邊說 on your left。",
+      "cheer": ""
+    }
+  ]
+}
