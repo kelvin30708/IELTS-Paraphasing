@@ -25,25 +25,15 @@ python3 scripts/tts.py
 
 ## 發布到 GitHub Pages
 
-帳號 **kelvin30708**。路徑都是相對的，網站可以放在 `https://kelvin30708.github.io/<repo>/`，音檔不會指到網域根目錄。根目錄有 `.nojekyll`。推上 `main` 後，`.github/workflows/pages.yml` 會用 GitHub Actions 部署。
+倉庫是 [kelvin30708/IELTS-Paraphasing](https://github.com/kelvin30708/IELTS-Paraphasing)（名稱就用這個拼法）。頁面、樣式、腳本和音檔都是相對路徑，所以網站在子路徑 `/IELTS-Paraphasing/` 下找得到檔案。根目錄有 `.nojekyll`。推上 `main` 後，`.github/workflows/pages.yml` 會用 GitHub Actions 部署。
 
-建議網址（倉庫名用 `ielts-paraphrase`）：
+公開網址：
 
-**https://kelvin30708.github.io/ielts-paraphrase/**
+**https://kelvin30708.github.io/IELTS-Paraphasing/**
 
-若倉庫用別的名字，把最後一段換成那個名字。若倉庫就叫 `kelvin30708.github.io`，網址則是 `https://kelvin30708.github.io/`，相對路徑仍然適用。
-
-1. 用 GitHub 帳號 kelvin30708 建一個 **Public** 倉庫，名稱例如 `ielts-paraphrase`。
-2. 在本機把 `main` 推上去：
-
-   ```bash
-   git remote add github https://github.com/kelvin30708/ielts-paraphrase.git
-   git push -u github main
-   ```
-
-3. 打開倉庫 **Settings → Pages → Build and deployment**，Source 選 **GitHub Actions**。
-4. 到 **Actions**，確認 “Deploy GitHub Pages” 成功。若沒有自動跑，用 **Run workflow** 手動跑一次。
-5. 完成後打開 `https://kelvin30708.github.io/ielts-paraphrase/`。第一次大約要等一兩分鐘。
+1. 打開倉庫 **Settings → Pages → Build and deployment**，Source 選 **GitHub Actions**。
+2. 到 **Actions**，確認 “Deploy GitHub Pages” 成功。若沒有自動跑，用 **Run workflow** 手動跑一次。
+3. 完成後打開上面的網址。第一次大約要等一兩分鐘。大小寫要跟倉庫名一致。
 
 ## 範圍說明
 
