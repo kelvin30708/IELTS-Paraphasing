@@ -1,24 +1,92 @@
 const KEY = "ielts-para-progress-v2";
+const THEME_KEY = "ielts-para-theme";
 const PAGE = 24;
 const player = new Audio();
 let chains = [];
 let progress = loadProgress();
-let filter = "all";
 let view = "all";
 let tier = "all";
 let relation = "all";
+let filter = "all";
 let query = "";
 let shown = PAGE;
+let panelOpen = false;
 let playingButton = null;
 
 const REL = { syn: "同義", near: "近義", trap: "易混淆" };
+const TIER_CLASS = { 必背: "must", 常見: "common", 進階: "adv" };
+const STATE_NAME = { new: "未學", learned: "已會", review: "再看", both: "聽讀皆有", real: "有劍橋原文" };
 
-player.preload = "none";
-player.addEventListener("ended", clearPlaying);
-player.addEventListener("pause", () => {
-  if (player.ended || player.currentTime === 0) clearPlaying();
-});
+/* ---------- theme: system → light → dark → system ---------- */
+const THEME_NEXT = { system: "light", light: "dark", dark: "system" };
+const THEME_NAME = { system: "跟隨系統", light: "淺色", dark: "深色" };
+const THEME_ICON = {
+  system: '<path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 3a9 9 0 100 18 9 9 0 000-18z"/><path fill="currentColor" d="M12 3a9 9 0 010 18z"/>',
+  light: '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>',
+  dark: '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
+};
+const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
+function themePref() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    return saved === "light" || saved === "dark" ? saved : "system";
+  } catch {
+    return "system";
+  }
+}
+
+function applyTheme(pref) {
+  const mode = pref === "system" ? (darkQuery && darkQuery.matches ? "dark" : "light") : pref;
+  const root = document.documentElement;
+  root.dataset.theme = mode;
+  root.style.colorScheme = mode;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = mode === "dark" ? "#161310" : "#F3EEE4";
+  const button = document.getElementById("theme-toggle");
+  if (button) {
+    button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${THEME_ICON[pref]}</svg>`;
+    button.setAttribute("aria-label", `外觀：${THEME_NAME[pref]}，點擊切換為${THEME_NAME[THEME_NEXT[pref]]}`);
+    button.title = `外觀：${THEME_NAME[pref]}`;
+  }
+}
+
+function setupTheme() {
+  applyTheme(themePref());
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const next = THEME_NEXT[themePref()];
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {}
+    applyTheme(next);
+  });
+  if (darkQuery) {
+    const follow = () => {
+      if (themePref() === "system") applyTheme("system");
+    };
+    if (darkQuery.addEventListener) darkQuery.addEventListener("change", follow);
+    else if (darkQuery.addListener) darkQuery.addListener(follow);
+  }
+}
+
+/* ---------- header: collapsible, scroll margin follows its height ---------- */
+function setupHeader() {
+  const top = document.getElementById("top");
+  const toggle = document.getElementById("overall-toggle");
+  const detail = document.getElementById("top-detail");
+  const sync = () => document.documentElement.style.setProperty("--header-h", top.offsetHeight + "px");
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    detail.hidden = !open;
+    sync();
+  });
+  if (window.ResizeObserver) new ResizeObserver(sync).observe(top);
+  window.addEventListener("resize", sync);
+  sync();
+}
+
+/* ---------- progress ---------- */
 function loadProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
@@ -29,8 +97,17 @@ function loadProgress() {
 }
 
 function saveProgress() {
-  localStorage.setItem(KEY, JSON.stringify(progress));
+  try {
+    localStorage.setItem(KEY, JSON.stringify(progress));
+  } catch {}
 }
+
+/* ---------- audio ---------- */
+player.preload = "none";
+player.addEventListener("ended", clearPlaying);
+player.addEventListener("pause", () => {
+  if (player.ended || player.currentTime === 0) clearPlaying();
+});
 
 function clearPlaying() {
   if (playingButton) playingButton.classList.remove("is-playing");
@@ -83,6 +160,7 @@ function el(tag, className, text) {
   return node;
 }
 
+/* ---------- progress bars ---------- */
 function countsFor(list) {
   let learned = 0;
   let review = 0;
@@ -117,13 +195,11 @@ function renderProgress() {
   const host = document.getElementById("tier-bars");
   host.replaceChildren();
   for (const name of ["必背", "常見", "進階"]) {
-    const bucket = chains.filter((chain) => chain.tier === name);
-    const stat = countsFor(bucket);
+    const stat = countsFor(chains.filter((chain) => chain.tier === name));
     const box = el("div");
     const label = el("div", "bar-label");
     label.append(el("span", "", name), el("span", "", `${stat.learned}/${stat.total}`));
-    const track = el("div", "track slim");
-    track.id = `tier-${name}`;
+    const track = el("div", "track slim " + TIER_CLASS[name]);
     track.setAttribute("role", "progressbar");
     track.setAttribute("aria-label", name + "已會");
     const fill = el("span");
@@ -134,6 +210,7 @@ function renderProgress() {
   }
 }
 
+/* ---------- filtering ---------- */
 function matches(chain) {
   if (view !== "all" && chain.section !== view) return false;
   if (tier !== "all" && chain.tier !== tier) return false;
@@ -143,6 +220,7 @@ function matches(chain) {
   if (filter === "learned" && state !== "learned") return false;
   if (filter === "review" && state !== "review") return false;
   if (filter === "both" && !chain.both) return false;
+  if (filter === "real" && !(chain.evidence && chain.evidence.length)) return false;
   if (!query) return true;
   const blob = [
     chain.zh,
@@ -151,6 +229,7 @@ function matches(chain) {
     REL[chain.relation] || "",
     ...chain.members.map((member) => member.text),
     ...chain.examples.map((example) => example.text),
+    ...(chain.evidence || []).flatMap((pair) => [pair.q.text, pair.o.text, pair.src]),
   ].join(" ").toLowerCase();
   return blob.includes(query);
 }
@@ -173,33 +252,114 @@ function mark(id, next) {
   }
 }
 
+/* ---------- card ---------- */
+function highlighted(clip, cls) {
+  const p = el("p", "excerpt");
+  const [start, end] = clip.hl || [0, 0];
+  if (end > start) {
+    p.append(clip.text.slice(0, start), el("mark", cls, clip.text.slice(start, end)), clip.text.slice(end));
+  } else {
+    p.textContent = clip.text;
+  }
+  // Clamp long excerpts to 3 lines, but never when that could hide the highlighted word.
+  if (clip.text.length > 150 && end < 95) {
+    p.classList.add("clamp");
+    p.dataset.clamp = "1";
+  }
+  return p;
+}
+
+function pairRow(kind, label, clip) {
+  const row = el("div", "pair-row " + kind);
+  const body = el("div");
+  body.append(el("span", "row-label", label));
+  const text = highlighted(clip, kind === "q" ? "hl-q" : "hl-p");
+  body.append(text);
+  if (text.dataset.clamp) {
+    const more = el("button", "more", "展開");
+    more.type = "button";
+    more.addEventListener("click", () => {
+      const open = text.classList.toggle("clamp");
+      more.textContent = open ? "展開" : "收合";
+    });
+    body.append(more);
+  }
+  row.append(body, playButton(clip.audio, clip.text));
+  return row;
+}
+
+function evidenceBlock(chain, pair) {
+  const frag = document.createDocumentFragment();
+  const source = el("p", "source");
+  source.title = "出處：" + pair.src;
+  source.setAttribute("aria-label", "劍橋原文，出處 " + pair.src);
+  // Short on screen so the question number never hides behind the ellipsis; full citation in title.
+  const short = pair.src.replace("Cambridge ", "劍").replace(" · Reading ", " · ").replace(" · Listening ", " · ");
+  source.append(el("b", "", "劍橋原文"), short);
+  const box = el("div", "pair");
+  const listening = chain.section === "listening";
+  box.append(pairRow("q", listening ? "卷面" : "題目", pair.q));
+  box.append(pairRow("p", listening ? "錄音" : "文章", pair.o));
+  frag.append(source, box);
+  return frag;
+}
+
+function madeBlock(chain) {
+  const box = el("div", "made");
+  box.append(el("p", "made-label", "自編例句 · 不是劍橋原文"));
+  for (const example of chain.examples) {
+    const row = el("div", "made-row");
+    row.append(el("span", "row-label", example.label), el("p", "", example.text), playButton(example.audio, example.text));
+    box.append(row);
+  }
+  return box;
+}
+
 function renderCard(chain) {
   const state = progress[chain.id] || "";
   const card = el("article", "card" + (state === "learned" ? " is-learned" : "") + (state === "review" ? " is-review" : ""));
   card.id = chain.id;
   const badges = el("div", "badges");
-  badges.append(el("span", "badge tier", chain.tier));
+  badges.append(el("span", "badge t-" + chain.tier, chain.tier));
   badges.append(el("span", "badge " + chain.relation, REL[chain.relation] || chain.relation));
   if (chain.both) badges.append(el("span", "badge both", "聽讀皆有"));
   badges.append(el("span", "badge pos", chain.pos));
   card.append(badges);
 
+  // The chain is typography: tap a word to hear it.
   const chainLine = el("p", "chain");
   chain.members.forEach((member, index) => {
-    const wrap = el("span", "member");
-    if (index) wrap.append(el("span", "eq", "="));
-    wrap.append(member.text);
-    wrap.append(playButton(member.audio, member.text));
-    chainLine.append(wrap);
+    if (index) chainLine.append(el("span", "eq", "="));
+    const word = el("button", "member", member.text);
+    word.type = "button";
+    word.setAttribute("aria-label", "播放 " + member.text);
+    word.addEventListener("click", () => playClip(member.audio, word));
+    chainLine.append(word);
   });
   card.append(chainLine);
   if (chain.zh) card.append(el("p", "zh", chain.zh));
-  for (const example of chain.examples) {
-    const row = el("div", "example");
-    row.append(el("span", "tag", example.label));
-    row.append(el("p", "", example.text));
-    row.append(playButton(example.audio, example.text));
-    card.append(row);
+
+  const evidence = chain.evidence || [];
+  if (evidence.length) {
+    card.append(evidenceBlock(chain, evidence[0]));
+    if (evidence.length > 1) {
+      const others = el("div", "others");
+      const button = el("button", "", `另 ${evidence.length - 1} 處原文`);
+      button.type = "button";
+      button.setAttribute("aria-expanded", "false");
+      const hidden = el("div");
+      hidden.hidden = true;
+      for (const pair of evidence.slice(1)) hidden.append(evidenceBlock(chain, pair));
+      button.addEventListener("click", () => {
+        hidden.hidden = !hidden.hidden;
+        button.setAttribute("aria-expanded", String(!hidden.hidden));
+        button.textContent = hidden.hidden ? `另 ${evidence.length - 1} 處原文` : "收起";
+      });
+      others.append(button);
+      card.append(others, hidden);
+    }
+  } else {
+    card.append(madeBlock(chain));
   }
   card.append(el("p", "swap", chain.swap));
 
@@ -217,83 +377,128 @@ function renderCard(chain) {
   return card;
 }
 
-function chipRow(hostClass, options, current, onPick) {
-  const row = el("div", hostClass);
-  for (const [id, label] of options) {
-    const button = el("button", hostClass === "views" ? "view" : "chip", label);
-    button.type = "button";
-    button.setAttribute("aria-pressed", String(current === id));
-    button.addEventListener("click", () => onPick(id));
-    row.append(button);
-  }
-  return row;
+/* ---------- tools ---------- */
+function activeFilters() {
+  const list = [];
+  if (tier !== "all") list.push(["tier", tier]);
+  if (relation !== "all") list.push(["rel", REL[relation]]);
+  if (filter !== "all") list.push(["st", STATE_NAME[filter]]);
+  return list;
 }
 
-function renderCards() {
-  const main = document.getElementById("app");
-  const keepQuery = query;
-  main.replaceChildren();
-  main.append(el("p", "lede", "同義才能換。近義要看詞性。易混淆是看起來像一對、其實不能換。"));
-  const tools = el("div", "tools");
-  const topFilters = el("div", "filters");
-  const spec = [
-    ["sec", "all", "全部", view],
-    ["sec", "reading", "閱讀", view],
-    ["sec", "listening", "聽力", view],
-    ["tier", "all", "全部程度", tier],
-    ["tier", "必背", "必背", tier],
-    ["tier", "常見", "常見", tier],
-    ["tier", "進階", "進階", tier],
-  ];
-  for (const [group, value, label, current] of spec) {
+function resetGroup(group) {
+  if (group === "tier") tier = "all";
+  if (group === "rel") relation = "all";
+  if (group === "st") filter = "all";
+}
+
+function chipGroup(name, group, options, current) {
+  const wrap = el("div");
+  wrap.append(el("p", "group-name", name));
+  const row = el("div", "chips");
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", name);
+  for (const [value, label] of options) {
     const button = el("button", "chip", label);
     button.type = "button";
     button.setAttribute("aria-pressed", String(current === value));
     button.addEventListener("click", () => {
-      if (group === "sec") view = value;
-      else tier = value;
-      shown = PAGE;
-      renderCards();
-    });
-    topFilters.append(button);
-  }
-  const lower = el("div", "filters");
-  const spec2 = [
-    ["rel", "all", "全部關係", relation],
-    ["rel", "syn", "同義", relation],
-    ["rel", "near", "近義", relation],
-    ["rel", "trap", "易混淆", relation],
-    ["st", "all", "全部狀態", filter],
-    ["st", "new", "未學", filter],
-    ["st", "learned", "已會", filter],
-    ["st", "review", "再看", filter],
-    ["st", "both", "聽讀皆有", filter],
-  ];
-  for (const [group, value, label, current] of spec2) {
-    const button = el("button", "chip", label);
-    button.type = "button";
-    button.setAttribute("aria-pressed", String(current === value));
-    button.addEventListener("click", () => {
-      if (group === "rel") relation = value;
+      if (group === "tier") tier = value;
+      else if (group === "rel") relation = value;
       else filter = value;
       shown = PAGE;
       renderCards();
     });
-    lower.append(button);
+    row.append(button);
   }
-  tools.append(topFilters, lower);
+  wrap.append(row);
+  return wrap;
+}
+
+function renderCards() {
+  const main = document.getElementById("app");
+  main.replaceChildren();
+  main.append(el("p", "lede", "同義才能換，近義要看詞性，易混淆是看起來像一對、其實不能換。點英文單字可聽發音。"));
+  const tools = el("div", "tools");
+
+  const seg = el("div", "segmented");
+  seg.setAttribute("role", "group");
+  seg.setAttribute("aria-label", "閱讀或聽力");
+  for (const [value, label] of [["all", "全部"], ["reading", "閱讀"], ["listening", "聽力"]]) {
+    const button = el("button", "", label);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(view === value));
+    button.addEventListener("click", () => {
+      view = value;
+      shown = PAGE;
+      renderCards();
+    });
+    seg.append(button);
+  }
+
+  const searchRow = el("div", "search-row");
   const search = document.createElement("input");
   search.id = "search";
   search.className = "search";
   search.type = "search";
   search.placeholder = "搜尋英文或中文";
-  search.value = keepQuery;
+  search.setAttribute("aria-label", "搜尋英文或中文");
+  search.value = query;
   search.addEventListener("input", () => {
     query = search.value.trim().toLowerCase();
     shown = PAGE;
     renderList();
   });
-  tools.append(search);
+  const active = activeFilters();
+  const filterBtn = el("button", "filter-btn", active.length ? `篩選 · ${active.length}` : "篩選");
+  filterBtn.type = "button";
+  filterBtn.setAttribute("aria-expanded", String(panelOpen));
+  filterBtn.setAttribute("aria-controls", "filter-panel");
+  filterBtn.addEventListener("click", () => {
+    panelOpen = !panelOpen;
+    renderCards();
+  });
+  searchRow.append(search, filterBtn);
+  tools.append(seg, searchRow);
+
+  if (panelOpen) {
+    const panel = el("div", "panel");
+    panel.id = "filter-panel";
+    panel.append(
+      chipGroup("程度", "tier", [["all", "全部"], ["必背", "必背"], ["常見", "常見"], ["進階", "進階"]], tier),
+      chipGroup("關係", "rel", [["all", "全部"], ["syn", "同義"], ["near", "近義"], ["trap", "易混淆"]], relation),
+      chipGroup("狀態", "st", [["all", "全部"], ["new", "未學"], ["learned", "已會"], ["review", "再看"], ["both", "聽讀皆有"], ["real", "有劍橋原文"]], filter),
+    );
+    tools.append(panel);
+  }
+
+  if (active.length) {
+    const pills = el("div", "pills");
+    for (const [group, label] of active) {
+      const pill = el("button", "pill", `${label} ×`);
+      pill.type = "button";
+      pill.setAttribute("aria-label", `移除篩選：${label}`);
+      pill.addEventListener("click", () => {
+        resetGroup(group);
+        shown = PAGE;
+        renderCards();
+      });
+      pills.append(pill);
+    }
+    if (active.length > 1) {
+      const clear = el("button", "pill clear", "全部清除");
+      clear.type = "button";
+      clear.addEventListener("click", () => {
+        tier = "all";
+        relation = "all";
+        filter = "all";
+        shown = PAGE;
+        renderCards();
+      });
+      pills.append(clear);
+    }
+    tools.append(pills);
+  }
   main.append(tools);
   renderList();
   main.append(footer());
@@ -322,8 +527,7 @@ function renderList() {
       }
       list.append(renderCard(chain));
     });
-    const note = el("p", "zh", `顯示 ${slice.length} / ${matched.length} 組`);
-    list.append(note);
+    list.append(el("p", "count-note", `顯示 ${slice.length} / ${matched.length} 組`));
     if (slice.length < matched.length) {
       const more = el("button", "pager", `再顯示 ${Math.min(PAGE, matched.length - slice.length)} 組`);
       more.type = "button";
@@ -341,7 +545,9 @@ function renderList() {
 
 function footer() {
   const foot = el("footer", "foot");
-  foot.append(el("p", "", "例句皆為自寫，不是劍橋原文。易混淆的中文標註常常是錯的，以卡片上的說明為準。進度只存在這台瀏覽器。"));
+  const withReal = chains.filter((chain) => chain.evidence && chain.evidence.length).length;
+  foot.append(el("p", "", `「劍橋原文」摘自《劍橋雅思》1–21 的題目與文章／錄音稿，每邊只取含關鍵詞的一句，並註明書號、Test、篇章與題號；版權屬 Cambridge University Press & Assessment，僅供學習參考。${withReal} 組有原文；其餘 ${chains.length - withReal} 組在書裡找不到可核對的句子，改用虛線框的「自編例句」。配對由程式比對後篩選，偶有掃描錯字或配得不準，以書本為準。`));
+  foot.append(el("p", "", "易混淆的中文標註常常是錯的，以卡片上的說明為準。進度只存在這台瀏覽器。"));
   const reset = el("button", "", "清除本機進度");
   reset.type = "button";
   reset.addEventListener("click", () => {
@@ -360,6 +566,8 @@ function showError(message) {
 }
 
 async function init() {
+  setupTheme();
+  setupHeader();
   try {
     const response = await fetch("./data/chains.json");
     if (!response.ok) throw new Error(String(response.status));

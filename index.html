@@ -2,38 +2,57 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F3EEE4">
+  <script>
+    // Runs before styles.css so a dark-mode reader never sees a paper-coloured flash.
+    (function () {
+      var key = "ielts-para-theme";
+      var saved = null;
+      try { saved = localStorage.getItem(key); } catch (e) {}
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var mode = (saved === "light" || saved === "dark") ? saved : (systemDark ? "dark" : "light");
+      var root = document.documentElement;
+      root.dataset.theme = mode;
+      root.style.colorScheme = mode;
+      document.querySelector('meta[name="theme-color"]').content = mode === "dark" ? "#161310" : "#F3EEE4";
+    })();
+  </script>
   <title>雅思同義替換｜劍橋 1–21</title>
-  <meta name="description" content="給台灣考生的雅思同義替換手冊。閱讀與聽力分開，英式例句可播放，進度留在這台裝置。">
+  <meta name="description" content="給台灣考生的雅思同義替換手冊。附劍橋 1–21 原文例句與出處，閱讀與聽力分開，英式發音可播放，進度留在這台裝置。">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
-  <header class="top">
+  <header class="top" id="top">
     <div class="top-row">
       <p class="brand">同義替換</p>
-      <p class="overall-count" id="overall-count">已會 0/1410</p>
+      <div class="top-tools">
+        <button type="button" class="theme" id="theme-toggle" aria-label="外觀：跟隨系統，點擊切換為淺色"></button>
+        <button type="button" class="overall" id="overall-toggle" aria-expanded="false" aria-controls="top-detail">
+          <span id="overall-count">已會 0/1410</span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
     </div>
     <div class="track" id="overall-bar" role="progressbar" aria-valuemin="0" aria-valuemax="1410" aria-valuenow="0" aria-label="全部已會">
       <span id="overall-fill"></span>
     </div>
-    <p class="overall-meta" id="overall-meta">再看 0 · 未學 1410</p>
-    <div class="section-bars">
-      <div>
-        <div class="bar-label"><span>閱讀</span><span id="reading-count">0/914</span></div>
-        <div class="track slim" id="reading-bar" role="progressbar" aria-valuemin="0" aria-valuemax="914" aria-valuenow="0" aria-label="閱讀已會">
-          <span id="reading-fill"></span>
+    <div class="top-detail" id="top-detail" hidden>
+      <p class="overall-meta" id="overall-meta">再看 0 · 未學 1410</p>
+      <div class="section-bars">
+        <div>
+          <div class="bar-label"><span>閱讀</span><span id="reading-count">0/914</span></div>
+          <div class="track slim" id="reading-bar" role="progressbar" aria-valuemin="0" aria-valuemax="914" aria-valuenow="0" aria-label="閱讀已會"><span id="reading-fill"></span></div>
+        </div>
+        <div>
+          <div class="bar-label"><span>聽力</span><span id="listening-count">0/496</span></div>
+          <div class="track slim" id="listening-bar" role="progressbar" aria-valuemin="0" aria-valuemax="496" aria-valuenow="0" aria-label="聽力已會"><span id="listening-fill"></span></div>
         </div>
       </div>
-      <div>
-        <div class="bar-label"><span>聽力</span><span id="listening-count">0/496</span></div>
-        <div class="track slim" id="listening-bar" role="progressbar" aria-valuemin="0" aria-valuemax="496" aria-valuenow="0" aria-label="聽力已會">
-          <span id="listening-fill"></span>
-        </div>
-      </div>
+      <div class="tier-bars" id="tier-bars"></div>
     </div>
-    <div class="tier-bars" id="tier-bars"></div>
   </header>
 
   <main class="wrap" id="app">

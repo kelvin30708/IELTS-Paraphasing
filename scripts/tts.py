@@ -1,4 +1,4 @@
-"""Generate compressed British English mp3s for every member and example.
+"""Generate compressed British English mp3s for every member, example and real Cambridge pair.
 
 Re-encodes to mono 24 kHz, 48 kbps. Skips clips whose text and voice are unchanged.
 """
@@ -46,6 +46,17 @@ def jobs(payload: dict) -> list[dict]:
                     "rate": "-4%",
                 }
             )
+        for pair in chain.get("evidence", []):
+            for side in ("q", "o"):
+                clip = pair[side]
+                found.append(
+                    {
+                        "text": clip["say"],
+                        "voice": clip["voice"],
+                        "audio": clip["audio"],
+                        "rate": "-4%",
+                    }
+                )
     unique = {}
     for job in found:
         unique[job["audio"]] = job
