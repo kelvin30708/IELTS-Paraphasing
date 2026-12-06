@@ -210,6 +210,15 @@ function renderProgress() {
   }
 }
 
+/* ---------- evidence trust ---------- */
+// verified pairs were checked sentence by sentence against the book; the rest are 疑似.
+function trusted(chain) {
+  return (chain.evidence || []).filter((pair) => pair.verified !== false);
+}
+function suspected(chain) {
+  return (chain.evidence || []).filter((pair) => pair.verified === false);
+}
+
 /* ---------- filtering ---------- */
 function matches(chain) {
   if (view !== "all" && chain.section !== view) return false;
@@ -220,7 +229,7 @@ function matches(chain) {
   if (filter === "learned" && state !== "learned") return false;
   if (filter === "review" && state !== "review") return false;
   if (filter === "both" && !chain.both) return false;
-  if (filter === "real" && !(chain.evidence && chain.evidence.length)) return false;
+  if (filter === "real" && !trusted(chain).length) return false;
   if (!query) return true;
   const blob = [
     chain.zh,
@@ -261,12 +270,26 @@ function highlighted(clip, cls) {
   } else {
     p.textContent = clip.text;
   }
-  // Clamp long excerpts to 3 lines, but never when that could hide the highlighted word.
-  if (clip.text.length > 150 && end < 95) {
+  // Long excerpts start clamped to 3 lines; settleClamps() measures and un-clamps any that would hide the mark.
+  if (clip.text.length > 110) {
     p.classList.add("clamp");
     p.dataset.clamp = "1";
   }
   return p;
+}
+
+function settleClamps(root) {
+  root.querySelectorAll(".excerpt.clamp").forEach((p) => {
+    if (!p.offsetParent) return; // hidden for now; settled when revealed
+    const m = p.querySelector("mark");
+    const box = p.getBoundingClientRect();
+    const cut = p.scrollHeight <= p.clientHeight + 1 || (m && m.getBoundingClientRect().bottom > box.bottom + 1);
+    if (cut) {
+      p.classList.remove("clamp");
+      const btn = p.parentElement.querySelector(".more");
+      if (btn) btn.remove();
+    }
+  });
 }
 
 function pairRow(kind, label, clip) {
@@ -290,13 +313,14 @@ function pairRow(kind, label, clip) {
 
 function evidenceBlock(chain, pair) {
   const frag = document.createDocumentFragment();
-  const source = el("p", "source");
+  const sure = pair.verified !== false;
+  const source = el("p", "source" + (sure ? "" : " is-suspected"));
   source.title = "出處：" + pair.src;
-  source.setAttribute("aria-label", "劍橋原文，出處 " + pair.src);
+  source.setAttribute("aria-label", (sure ? "劍橋原文" : "疑似配對，未逐句核對") + "，出處 " + pair.src);
   // Short on screen so the question number never hides behind the ellipsis; full citation in title.
   const short = pair.src.replace("Cambridge ", "劍").replace(" · Reading ", " · ").replace(" · Listening ", " · ");
-  source.append(el("b", "", "劍橋原文"), short);
-  const box = el("div", "pair");
+  source.append(el("b", "", sure ? "劍橋原文" : "疑似"), short);
+  const box = el("div", "pair" + (sure ? "" : " is-suspected"));
   const listening = chain.section === "listening";
   box.append(pairRow("q", listening ? "卷面" : "題目", pair.q));
   box.append(pairRow("p", listening ? "錄音" : "文章", pair.o));
@@ -339,27 +363,30 @@ function renderCard(chain) {
   card.append(chainLine);
   if (chain.zh) card.append(el("p", "zh", chain.zh));
 
-  const evidence = chain.evidence || [];
-  if (evidence.length) {
-    card.append(evidenceBlock(chain, evidence[0]));
-    if (evidence.length > 1) {
-      const others = el("div", "others");
-      const button = el("button", "", `另 ${evidence.length - 1} 處原文`);
-      button.type = "button";
-      button.setAttribute("aria-expanded", "false");
-      const hidden = el("div");
-      hidden.hidden = true;
-      for (const pair of evidence.slice(1)) hidden.append(evidenceBlock(chain, pair));
-      button.addEventListener("click", () => {
-        hidden.hidden = !hidden.hidden;
-        button.setAttribute("aria-expanded", String(!hidden.hidden));
-        button.textContent = hidden.hidden ? `另 ${evidence.length - 1} 處原文` : "收起";
-      });
-      others.append(button);
-      card.append(others, hidden);
-    }
-  } else {
-    card.append(madeBlock(chain));
+  const sure = trusted(chain).sort((a, b) => (b.conf || 0) - (a.conf || 0));
+  const maybe = suspected(chain).sort((a, b) => (b.conf || 0) - (a.conf || 0));
+  const rest = sure.length ? [...sure.slice(1), ...maybe] : maybe;
+  if (sure.length) card.append(evidenceBlock(chain, sure[0]));
+  else card.append(madeBlock(chain));
+  if (rest.length) {
+    const label = sure.length
+      ? [sure.length > 1 ? `另 ${sure.length - 1} 處原文` : "", maybe.length ? `${maybe.length} 則疑似` : ""].filter(Boolean).join(" · ")
+      : `有 ${maybe.length} 則自動配對，把握較低`;
+    const others = el("div", "others");
+    const button = el("button", "", label);
+    button.type = "button";
+    button.setAttribute("aria-expanded", "false");
+    const hidden = el("div");
+    hidden.hidden = true;
+    for (const pair of rest) hidden.append(evidenceBlock(chain, pair));
+    button.addEventListener("click", () => {
+      hidden.hidden = !hidden.hidden;
+      button.setAttribute("aria-expanded", String(!hidden.hidden));
+      button.textContent = hidden.hidden ? label : "收起";
+      if (!hidden.hidden) settleClamps(hidden);
+    });
+    others.append(button);
+    card.append(others, hidden);
   }
   card.append(el("p", "swap", chain.swap));
 
@@ -403,10 +430,12 @@ function chipGroup(name, group, options, current) {
     button.type = "button";
     button.setAttribute("aria-pressed", String(current === value));
     button.addEventListener("click", () => {
-      if (group === "tier") tier = value;
-      else if (group === "rel") relation = value;
-      else filter = value;
+      const next = current === value && value !== "all" ? "all" : value;
+      if (group === "tier") tier = next;
+      else if (group === "rel") relation = next;
+      else filter = next;
       shown = PAGE;
+      panelOpen = false; // choosing closes the panel; the pills below remember it
       renderCards();
     });
     row.append(button);
@@ -467,7 +496,8 @@ function renderCards() {
     panel.append(
       chipGroup("程度", "tier", [["all", "全部"], ["必背", "必背"], ["常見", "常見"], ["進階", "進階"]], tier),
       chipGroup("關係", "rel", [["all", "全部"], ["syn", "同義"], ["near", "近義"], ["trap", "易混淆"]], relation),
-      chipGroup("狀態", "st", [["all", "全部"], ["new", "未學"], ["learned", "已會"], ["review", "再看"], ["both", "聽讀皆有"], ["real", "有劍橋原文"]], filter),
+      chipGroup("狀態", "st", [["all", "全部"], ["new", "未學"], ["learned", "已會"], ["review", "再看"]], filter),
+      chipGroup("範圍", "st", [["both", "聽讀皆有"], ["real", "有劍橋原文"]], filter),
     );
     tools.append(panel);
   }
@@ -541,12 +571,13 @@ function renderList() {
   const foot = main.querySelector(".foot");
   if (foot) main.insertBefore(list, foot);
   else main.append(list);
+  settleClamps(list);
 }
 
 function footer() {
   const foot = el("footer", "foot");
-  const withReal = chains.filter((chain) => chain.evidence && chain.evidence.length).length;
-  foot.append(el("p", "", `「劍橋原文」摘自《劍橋雅思》1–21 的題目與文章／錄音稿，每邊只取含關鍵詞的一句，並註明書號、Test、篇章與題號；版權屬 Cambridge University Press & Assessment，僅供學習參考。${withReal} 組有原文；其餘 ${chains.length - withReal} 組在書裡找不到可核對的句子，改用虛線框的「自編例句」。配對由程式比對後篩選，偶有掃描錯字或配得不準，以書本為準。`));
+  const withReal = chains.filter((chain) => trusted(chain).length).length;
+  foot.append(el("p", "", `「劍橋原文」摘自《劍橋雅思》1–21 的題目與文章／錄音稿，每邊只取含關鍵詞的一句，並註明書號、Test、篇章與題號；版權屬 Cambridge University Press & Assessment，僅供學習參考。${withReal} 組有原文；其餘 ${chains.length - withReal} 組在書裡找不到可核對的句子，改用虛線框的「自編例句」。每一組原文都逐句核對過題目句與文章句是否說同一件事；把握較低的標「疑似」，只用底線標示，以書本為準。`));
   foot.append(el("p", "", "易混淆的中文標註常常是錯的，以卡片上的說明為準。進度只存在這台瀏覽器。"));
   const reset = el("button", "", "清除本機進度");
   reset.type = "button";
@@ -561,6 +592,31 @@ function footer() {
   return foot;
 }
 
+/* the 篩選 panel closes itself once it has scrolled out of view, so it never pushes the list down again */
+function setupPanelScroll() {
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (!panelOpen || ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const panel = document.getElementById("filter-panel");
+      if (!panel) return;
+      const headerH = document.getElementById("top").offsetHeight;
+      if (panel.getBoundingClientRect().bottom < headerH) {
+        const gap = panel.offsetHeight + 10;
+        panelOpen = false;
+        panel.remove();
+        const btn = document.querySelector(".filter-btn");
+        if (btn) {
+          btn.setAttribute("aria-expanded", "false");
+        }
+        window.scrollBy(0, -gap);
+      }
+    });
+  }, { passive: true });
+}
+
 function showError(message) {
   document.getElementById("app").replaceChildren(el("p", "error-box", message));
 }
@@ -568,6 +624,7 @@ function showError(message) {
 async function init() {
   setupTheme();
   setupHeader();
+  setupPanelScroll();
   try {
     const response = await fetch("./data/chains.json");
     if (!response.ok) throw new Error(String(response.status));

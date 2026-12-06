@@ -35,15 +35,15 @@
   --hl-p-text: #3A2C10;
   --hl-p-bg: #F0E0B8;
   --hl-p-line: #8C6A22;
-  --well-q: #F4F6F8;
-  --well-p: #F7F2E8;
+  --well-q: #F5F3EE;
+  --well-p: #F5F2EA;
 
   --on-accent: #FFFDF8;
   --shadow: 0 1px 0 rgba(30, 26, 22, 0.04);
 
   --sans: "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "WenQuanYi Micro Hei", sans-serif;
   --serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Songti TC", "Noto Serif CJK TC", "PMingLiU", serif;
-  --header-h: 64px;
+  --header-h: 61px;
 }
 
 [data-theme="dark"] {
@@ -81,8 +81,8 @@
   --hl-p-text: #F3E8D0;
   --hl-p-bg: #3F3420;
   --hl-p-line: #C4A05A;
-  --well-q: #1C222A;
-  --well-p: #2A2418;
+  --well-q: #201E1C;
+  --well-p: #231E18;
 
   --on-accent: #161310;
   --shadow: 0 1px 0 rgba(0, 0, 0, 0.28);
@@ -110,9 +110,6 @@ button { cursor: pointer; }
   top: 0;
   z-index: 20;
   background: var(--bg);
-  background: color-mix(in srgb, var(--bg) 96%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   padding: calc(2px + env(safe-area-inset-top)) 12px 8px;
 }
@@ -254,16 +251,16 @@ button { cursor: pointer; }
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--border);
+  border-left: 1px solid var(--border);
   border-radius: 14px;
   padding: 16px 14px 14px;
   margin: 0 0 12px;
-  box-shadow: var(--shadow);
+  box-shadow: none;
   scroll-margin-top: calc(var(--header-h) + 8px);
 }
 
-.card.is-learned { border-left-color: var(--accent); }
-.card.is-review { border-left-color: var(--rel-near); }
+.card.is-learned { border-left-width: 4px; border-left-color: var(--accent); }
+.card.is-review { border-left-width: 4px; border-left-color: var(--rel-near); }
 
 .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 .badge { font-size: 0.6875rem; line-height: 16px; border-radius: 999px; padding: 2px 8px; }
@@ -283,14 +280,17 @@ button { cursor: pointer; }
   background: transparent;
   padding: 0;
   font: inherit;
-  text-decoration: underline dotted var(--border-strong);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  text-decoration: none;
   border-radius: 4px;
 }
 
-.member.is-playing { background: var(--accent-soft); color: var(--accent); text-decoration-color: var(--accent); }
-.member.is-error { text-decoration-color: var(--rel-trap); }
+.member:hover, .member:focus-visible {
+  text-decoration: underline solid var(--muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.member.is-playing { background: var(--surface-2); color: var(--text); text-decoration-color: var(--muted); }
+.member.is-error { text-decoration: underline solid var(--rel-trap); }
 .eq { color: var(--muted); margin: 0 0.3em; font-family: var(--sans); font-size: 1rem; }
 .tap-hint { margin: 0 0 4px; font-size: 0.72rem; color: var(--muted); }
 
@@ -308,7 +308,8 @@ button { cursor: pointer; }
   text-overflow: ellipsis;
 }
 
-.source b { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.source b { font-weight: 600; color: var(--text); margin-right: 4px; }
+.source.is-suspected b { color: var(--muted); }
 
 .pair { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 0 0 12px; }
 
@@ -322,6 +323,7 @@ button { cursor: pointer; }
 
 .pair-row.q { background: var(--well-q); }
 .pair-row.p { background: var(--well-p); border-top: 1px solid var(--border); }
+.pair-row .play { margin-top: -2px; }
 
 .row-label { display: block; font-size: 0.6875rem; line-height: 1.3; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 2px; }
 .q .row-label { color: var(--hl-q-line); }
@@ -357,9 +359,9 @@ mark.hl-p { color: var(--hl-p-text); background: var(--hl-p-bg); text-decoration
   width: 32px;
   height: 32px;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--text);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -367,15 +369,16 @@ mark.hl-p { color: var(--hl-p-text); background: var(--hl-p-bg); text-decoration
 }
 
 .play svg { width: 16px; height: 16px; display: block; }
-.play.is-playing { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-.play.is-error { border-color: var(--rel-trap); color: var(--rel-trap); }
+.play:hover, .play:focus-visible { background: var(--surface-2); color: var(--text); }
+.play.is-playing { background: var(--accent); color: var(--on-accent); }
+.play.is-error { color: var(--rel-trap); }
 
 .others { margin: -4px 0 12px; }
-.others > button { border: 0; background: transparent; color: var(--accent); font-size: 0.8rem; min-height: 32px; padding: 0; }
+.others > button { border: 0; background: transparent; color: var(--muted); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; font-size: 0.8rem; min-height: 32px; padding: 0; }
 
 /* 自編例句 fallback: dashed, muted, no 青／金 wells */
 .made {
-  border: 1px dashed var(--border-strong);
+  border: 1px dashed var(--border);
   border-radius: 10px;
   padding: 8px 12px 10px;
   margin: 0 0 12px;
@@ -394,8 +397,9 @@ mark.hl-p { color: var(--hl-p-text); background: var(--hl-p-bg); text-decoration
 .actions button {
   min-height: 44px;
   border-radius: 10px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   background: transparent;
+  color: var(--muted);
   padding: 0 16px;
 }
 .actions .got[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
@@ -423,3 +427,20 @@ mark.hl-p { color: var(--hl-p-text); background: var(--hl-p-bg); text-decoration
 @media (prefers-reduced-motion: reduce) {
   .track > span, .overall .chev { transition: none; }
 }
+
+/* 疑似: same slip of paper, but no wells and no fill — underline only, so it cannot pass for a checked pair */
+.pair.is-suspected .pair-row.q,
+.pair.is-suspected .pair-row.p { background: transparent; }
+.pair.is-suspected mark.hl-q,
+.pair.is-suspected mark.hl-p {
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--muted);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+.pair.is-suspected { border-style: dashed; }
+
+[data-theme="dark"] .top { border-bottom-color: #2E2924; }
