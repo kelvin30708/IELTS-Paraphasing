@@ -319,7 +319,8 @@ function evidenceBlock(chain, pair) {
   source.setAttribute("aria-label", (sure ? "劍橋原文" : "疑似配對，未逐句核對") + "，出處 " + pair.src);
   // Short on screen so the question number never hides behind the ellipsis; full citation in title.
   const short = pair.src.replace("Cambridge ", "劍").replace(" · Reading ", " · ").replace(" · Listening ", " · ");
-  source.append(el("b", "", sure ? "劍橋原文" : "疑似"), short);
+  if (sure) source.append(el("b", "", "劍橋原文"), short);
+  else source.append(el("span", "tag-suspected", "疑似"), short);
   const box = el("div", "pair" + (sure ? "" : " is-suspected"));
   const listening = chain.section === "listening";
   box.append(pairRow("q", listening ? "卷面" : "題目", pair.q));
@@ -330,10 +331,18 @@ function evidenceBlock(chain, pair) {
 
 function madeBlock(chain) {
   const box = el("div", "made");
-  box.append(el("p", "made-label", "自編例句 · 不是劍橋原文"));
+  if (!chain.examples.length) return box;
+  box.append(el("p", "made-label", "示範句"));
+  box.append(el("p", "made-hint", "練習用，看這組詞在題目和文章裡可以怎麼換。"));
   for (const example of chain.examples) {
     const row = el("div", "made-row");
-    row.append(el("span", "row-label", example.label), el("p", "", example.text), playButton(example.audio, example.text));
+    const text = el("p");
+    const [start, end] = example.hl || [0, 0];
+    if (end > start) text.append(example.text.slice(0, start), el("mark", "hl-made", example.text.slice(start, end)), example.text.slice(end));
+    else text.textContent = example.text;
+    const body = el("div");
+    body.append(el("span", "row-label", example.label), text);
+    row.append(body, playButton(example.audio, example.text));
     box.append(row);
   }
   return box;
@@ -361,13 +370,18 @@ function renderCard(chain) {
     chainLine.append(word);
   });
   card.append(chainLine);
-  if (chain.zh) card.append(el("p", "zh", chain.zh));
+  const occur = trusted(chain).length;
+  if (chain.zh || occur) {
+    const zh = el("p", "zh", chain.zh || "");
+    if (occur) zh.append(el("span", "occur", `劍橋 ${occur} 處`));
+    card.append(zh);
+  }
 
   const sure = trusted(chain).sort((a, b) => (b.conf || 0) - (a.conf || 0));
   const maybe = suspected(chain).sort((a, b) => (b.conf || 0) - (a.conf || 0));
   const rest = sure.length ? [...sure.slice(1), ...maybe] : maybe;
   if (sure.length) card.append(evidenceBlock(chain, sure[0]));
-  else card.append(madeBlock(chain));
+  else if (chain.examples.length) card.append(madeBlock(chain));
   if (rest.length) {
     const label = sure.length
       ? [sure.length > 1 ? `另 ${sure.length - 1} 處原文` : "", maybe.length ? `${maybe.length} 則疑似` : ""].filter(Boolean).join(" · ")
@@ -497,7 +511,7 @@ function renderCards() {
       chipGroup("程度", "tier", [["all", "全部"], ["必背", "必背"], ["常見", "常見"], ["進階", "進階"]], tier),
       chipGroup("關係", "rel", [["all", "全部"], ["syn", "同義"], ["near", "近義"], ["trap", "易混淆"]], relation),
       chipGroup("狀態", "st", [["all", "全部"], ["new", "未學"], ["learned", "已會"], ["review", "再看"]], filter),
-      chipGroup("範圍", "st", [["both", "聽讀皆有"], ["real", "有劍橋原文"]], filter),
+      chipGroup("範圍", "st", [["both", "聽讀皆有"], ["real", `有劍橋原文 ${chains.filter((c) => trusted(c).length).length}`]], filter),
     );
     tools.append(panel);
   }
@@ -577,7 +591,7 @@ function renderList() {
 function footer() {
   const foot = el("footer", "foot");
   const withReal = chains.filter((chain) => trusted(chain).length).length;
-  foot.append(el("p", "", `「劍橋原文」摘自《劍橋雅思》1–21 的題目與文章／錄音稿，每邊只取含關鍵詞的一句，並註明書號、Test、篇章與題號；版權屬 Cambridge University Press & Assessment，僅供學習參考。${withReal} 組有原文；其餘 ${chains.length - withReal} 組在書裡找不到可核對的句子，改用虛線框的「自編例句」。每一組原文都逐句核對過題目句與文章句是否說同一件事；把握較低的標「疑似」，只用底線標示，以書本為準。`));
+  foot.append(el("p", "", `劍橋原文皆已逐句核對。其餘卡片附示範句。「劍橋原文」摘自《劍橋雅思》1–21 的題目與文章／錄音稿，每邊只取含關鍵詞的一句，並註明書號、Test、篇章與題號；版權屬 Cambridge University Press & Assessment，僅供學習參考。${withReal} 組有原文；把握較低的配對標「疑似」，只用底線標示。「示範句」是本站為練習而寫的句子，不是劍橋原文。`));
   foot.append(el("p", "", "易混淆的中文標註常常是錯的，以卡片上的說明為準。進度只存在這台瀏覽器。"));
   const reset = el("button", "", "清除本機進度");
   reset.type = "button";
